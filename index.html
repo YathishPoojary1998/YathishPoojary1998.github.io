@@ -3,600 +3,695 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yathish Poojary - NLP and ML Engineer</title>
-<link rel="icon" type="image/jpeg" href="./img/profile.jpeg"/>
-<link rel="apple-touch-icon" href="./img/profile.jpeg"/>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400&family=Newsreader:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<title>Yathish Poojary, AI/ML engineer for Indian languages</title>
+<meta name="description" content="Yathish Poojary builds machine learning systems for Indian languages: machine translation for Kannada, Hindi and Tamil, Kannada taggers and parsers, and production ML pipelines.">
+<link rel="icon" type="image/jpeg" href="./img/profile.png">
+<link rel="apple-touch-icon" href="./img/profile.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0b0d0f;--border:#1e2228;--accent:#00e5c3;--text:#e8eaed;--muted:#6b7280;--card:#13161a}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Newsreader',Georgia,serif;font-size:17px;line-height:1.7;overflow-x:hidden}
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 60px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid transparent;transition:border-color 0.3s,background 0.3s}
-nav.scrolled{border-color:var(--border);background:rgba(11,13,15,0.93);backdrop-filter:blur(20px)}
-.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--text);text-decoration:none}
-.nav-logo span{color:var(--accent)}
-.nav-links{display:flex;gap:32px;list-style:none}
-.nav-links a{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s}
-.nav-links a:hover{color:var(--accent)}
-#hero{min-height:100vh;display:flex;align-items:center;padding:120px 60px 80px;position:relative;overflow:hidden}
-#hero::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,195,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,195,0.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black 30%,transparent 80%);pointer-events:none}
-.hero-glow{position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(0,229,195,0.07) 0%,transparent 70%);top:-100px;right:-100px;pointer-events:none;animation:float 10s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(-20px,30px)}}
-.hero-inner{position:relative;z-index:2;max-width:900px;width:100%}
-.hero-tag{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:24px;display:flex;align-items:center;gap:12px;animation:fadeUp 0.7s 0.2s both}
-.hero-tag::before{content:'';display:inline-block;width:32px;height:1px;background:var(--accent)}
-h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(52px,9vw,110px);line-height:0.95;letter-spacing:-3px;animation:fadeUp 0.7s 0.35s both}
-h1 em{font-style:italic;font-family:'Newsreader',serif;color:var(--accent);font-weight:300}
-.hero-desc{margin-top:32px;max-width:520px;font-size:18px;color:var(--muted);animation:fadeUp 0.7s 0.5s both}
-.hero-cta{margin-top:48px;display:flex;gap:16px;flex-wrap:wrap;animation:fadeUp 0.7s 0.65s both}
-.hero-stats{margin-top:72px;display:flex;gap:48px;flex-wrap:wrap;animation:fadeUp 0.7s 0.8s both}
-.stat-num{font-family:'Syne',sans-serif;font-weight:800;font-size:36px;line-height:1}
-.stat-num span{color:var(--accent)}
-.stat-label{font-family:'DM Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-top:4px}
-@keyframes fadeUp{from{opacity:1;transform:translateY(0)}to{opacity:1;transform:translateY(0)}}
-.btn{font-family:'DM Mono',monospace;font-size:13px;letter-spacing:0.05em;padding:13px 26px;border-radius:4px;text-decoration:none;transition:all 0.25s;display:inline-flex;align-items:center;gap:8px}
-.btn-primary{background:var(--accent);color:#000;border:1px solid var(--accent)}
-.btn-primary:hover{background:transparent;color:var(--accent)}
-.btn-ghost{background:var(--accent);color:#000;border:1px solid var(--accent)}
-.btn-ghost:hover{background:transparent;color:var(--accent)}
-.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:0 60px}
-section{padding:100px 60px;max-width:1200px;margin:0 auto}
-.section-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:12px}
-.section-label::before{content:'';display:inline-block;width:20px;height:1px;background:var(--accent)}
-h2{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(32px,5vw,52px);letter-spacing:-1.5px;line-height:1.05;margin-bottom:48px}
-h2 em{font-style:italic;font-family:'Newsreader',serif;color:var(--muted);font-weight:300}
-.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid var(--border);border-radius:8px;overflow:hidden}
-.skill-card{background:var(--card);padding:28px;transition:background 0.25s;position:relative;overflow:hidden}
-.skill-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent);transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
-.skill-card:hover{background:#161a1f}
-.skill-card:hover::after{transform:scaleX(1)}
-.skill-icon{font-size:22px;margin-bottom:12px}
-.skill-title{font-family:'Syne',sans-serif;font-weight:600;font-size:14px;color:var(--text);margin-bottom:10px}
-.skill-tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-family:'DM Mono',monospace;font-size:10px;padding:3px 9px;border-radius:2px;border:1px solid var(--border);color:var(--muted);transition:all 0.2s}
-.skill-card:hover .tag{border-color:rgba(0,229,195,0.3);color:var(--accent)}
-.timeline{position:relative;padding-left:36px}
-.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:0;width:1px;background:linear-gradient(to bottom,var(--accent),transparent)}
-.timeline-item{position:relative;margin-bottom:56px}
-.timeline-dot{position:absolute;left:-40px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(0,229,195,0.15)}
-.timeline-period{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.08em;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
-.timeline-role{font-family:'Syne',sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.5px}
-.timeline-org{font-size:15px;color:var(--muted);margin-bottom:16px}
-.timeline-body{color:#9ca3af;font-size:16px}
-.timeline-body ul{padding-left:20px}
-.timeline-body li{margin-bottom:6px}
-.project-category{margin-bottom:56px}
-.category-header{display:flex;align-items:center;gap:16px;margin-bottom:24px}
-.category-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(0,229,195,0.3);padding:4px 12px;border-radius:2px}
-.category-line{flex:1;height:1px;background:var(--border)}
-.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.project-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:24px;transition:border-color 0.25s,transform 0.25s;display:flex;flex-direction:column}
-.project-card:hover{border-color:rgba(0,229,195,0.4);transform:translateY(-3px)}
-.project-lang{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:6px}
-.lang-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:0.6;flex-shrink:0}
-.lang-dot-yellow{width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:0.6;flex-shrink:0}
-.project-title{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;letter-spacing:-0.2px;margin-bottom:8px}
-.project-desc{font-size:13px;color:var(--muted);line-height:1.6;flex:1}
-.project-link{margin-top:16px}
-/* ── Badge for accuracy/score highlights ── */
-.project-badge{display:inline-block;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;padding:2px 8px;border-radius:2px;border:1px solid rgba(0,229,195,0.35);color:var(--accent);margin-bottom:10px}
-.btn-sm{font-family:'DM Mono',monospace;font-size:11px;padding:6px 14px;border-radius:3px;text-decoration:none;border:1px solid var(--border);color:var(--muted);transition:all 0.2s;display:inline-flex;align-items:center;gap:6px}
-.btn-sm:hover{border-color:var(--accent);color:var(--accent)}
-.pub-list{display:flex;flex-direction:column;gap:16px}
-.pub-item{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:22px 26px;display:flex;gap:20px;align-items:flex-start;transition:border-color 0.2s}
-.pub-item:hover{border-color:rgba(0,229,195,0.3)}
-.pub-year{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);white-space:nowrap;padding-top:3px;min-width:44px}
-.pub-title{font-family:'Newsreader',serif;font-style:italic;font-size:16px;margin-bottom:5px}
-.pub-venue{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted)}
-.patent-card{background:linear-gradient(135deg,#0f1a18,#0b0d0f);border:1px solid rgba(0,229,195,0.2);border-radius:10px;padding:36px;margin-bottom:40px;position:relative;overflow:hidden}
-.patent-number{font-family:'DM Mono',monospace;font-size:12px;color:var(--accent);margin-bottom:10px}
-.patent-title{font-family:'Syne',sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.5px;margin-bottom:12px}
-.patent-desc{font-size:15px;color:var(--muted);max-width:640px}
-.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.edu-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:28px;transition:border-color 0.2s}
-.edu-card:hover{border-color:rgba(0,229,195,0.3)}
-.edu-degree{font-family:'Syne',sans-serif;font-weight:700;font-size:17px;margin-bottom:6px}
-.edu-school{font-size:15px;color:var(--muted);margin-bottom:4px}
-.edu-year{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent)}
-#contact{text-align:center;padding:120px 60px;position:relative}
-#contact::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(0,229,195,0.05),transparent);pointer-events:none}
-.contact-email{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(13px,3vw,38px);letter-spacing:-1px;color:var(--text);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:4px;display:inline-block;margin:24px 0 40px;transition:color 0.2s;word-break:break-all;max-width:100%}
-.contact-email:hover{color:var(--accent)}
-.contact-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-footer{border-top:1px solid var(--border);padding:28px 60px;display:flex;justify-content:space-between;align-items:center}
-.footer-text{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted)}
-.reveal{opacity:1;transform:translateY(0);transition:opacity 0.6s,transform 0.6s}
-.reveal.visible{opacity:1;transform:translateY(0)}
-@media(max-width:1024px){.projects-grid{grid-template-columns:1fr 1fr}.skills-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){nav{padding:16px 20px}.nav-links{display:none}#hero,section{padding:80px 20px}h1{letter-spacing:-2px}.projects-grid,.edu-grid,.skills-grid{grid-template-columns:1fr}.hero-stats{gap:24px}footer{padding:20px;flex-direction:column;gap:6px;text-align:center}.divider{margin:0 20px}.hero-inner{flex-direction:column!important}.hero-inner>div:last-child{order:-1;display:flex;justify-content:center;margin-bottom:32px}.hero-inner>div:last-child img{width:160px!important;height:160px!important}}
-.cursor{width:10px;height:10px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width 0.2s,height 0.2s,background 0.2s,border 0.2s;mix-blend-mode:screen}
-.cursor-ring{width:36px;height:36px;border:1px solid var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform 0.18s ease-out,width 0.3s,height 0.3s,opacity 0.3s;opacity:0.5}
-@media(hover:none){.cursor,.cursor-ring{display:none}}
-.btn-cta{position:relative;overflow:hidden;cursor:none}
-.btn-cta::before{content:'';position:absolute;inset:0;background:rgba(0,229,195,0.0);transition:background 0.3s}
-.btn-cta:hover::before{background:rgba(0,229,195,0.08)}
-.btn-ripple{position:absolute;border-radius:50%;background:rgba(0,229,195,0.4);transform:scale(0);animation:rippleOut 0.65s ease-out forwards;pointer-events:none}
-@keyframes rippleOut{to{transform:scale(5);opacity:0}}
-.btn-cta{transition:all 0.25s,transform 0.12s}
-.profile-photo-wrap{position:relative;display:inline-block;cursor:none}
-.profile-photo-wrap .aura-ring{position:absolute;border-radius:50%;pointer-events:none;opacity:0;transition:opacity 0.4s}
-.profile-photo-wrap .aura-ring-1{inset:-8px;border:1.5px solid rgba(0,229,195,0.7);animation:none}
-.profile-photo-wrap .aura-ring-2{inset:-18px;border:1px dashed rgba(0,229,195,0.35);animation:none}
-.profile-photo-wrap .aura-ring-3{inset:-32px;border:1px solid rgba(0,229,195,0.12);animation:none}
-.profile-photo-wrap:hover .aura-ring-1{opacity:1;animation:spinRing 4s linear infinite}
-.profile-photo-wrap:hover .aura-ring-2{opacity:1;animation:spinRing 8s linear reverse infinite}
-.profile-photo-wrap:hover .aura-ring-3{opacity:1;animation:spinRing 14s linear infinite}
-@keyframes spinRing{to{transform:rotate(360deg)}}
-.profile-photo-wrap .photo-glint{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 70%,rgba(0,229,195,0.18) 85%,transparent 100%);opacity:0;transition:opacity 0.4s;animation:none;pointer-events:none}
-.profile-photo-wrap:hover .photo-glint{opacity:1;animation:spinRing 3s linear infinite}
-.profile-photo-wrap .photo-label{position:absolute;bottom:-38px;left:50%;transform:translateX(-50%) translateY(8px);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);white-space:nowrap;opacity:0;transition:opacity 0.3s,transform 0.3s}
-.profile-photo-wrap:hover .photo-label{opacity:1;transform:translateX(-50%) translateY(0)}
-#cursor-label{position:fixed;z-index:10001;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.08em;color:var(--accent);pointer-events:none;transform:translate(-50%,-50%) scale(0.7);opacity:0;transition:opacity 0.2s,transform 0.25s;white-space:nowrap;text-align:center;line-height:1.4}
-body.cursor-cta .cursor{width:0!important;height:0!important;opacity:0}
-body.cursor-cta .cursor-ring{width:54px!important;height:54px!important;opacity:1!important;border-color:var(--accent)}
-body.cursor-cta #cursor-label{opacity:1!important;transform:translate(-50%,-50%) scale(1)!important}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
-.hamburger span{display:block;width:22px;height:2px;background:var(--text);transition:all 0.3s}
-.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
-.hamburger.open span:nth-child(2){opacity:0}
-.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
-.mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;background:rgba(11,13,15,0.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:20px;z-index:99;flex-direction:column;gap:0}
-.mobile-menu a{font-family:'DM Mono',monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:14px 0;border-bottom:1px solid var(--border);transition:color 0.2s}
-.mobile-menu a:last-child{border-bottom:none}
-.mobile-menu a:hover{color:var(--accent)}
-.mobile-menu.open{display:flex}
-@media(max-width:640px){.hamburger{display:flex}}
-.photo-label {
-    text-align: center;
-    position: relative;
-    top: 110%; /* moves it down */
+:root{
+  --ink:#1A1B4B;        /* indigo ink */
+  --ink-2:#262869;      /* raised surface on ink */
+  --paper:#F3F4F8;      /* cool paper */
+  --white:#FFFFFF;
+  --marigold:#F5A800;
+  --kumkum:#C2253B;
+  --slate:#565A78;
+  --line:#D5D8E3;
+  --line-ink:rgba(255,255,255,.16);
+  --font:'Anek Kannada','Noto Sans Kannada','Segoe UI',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--marigold);color:var(--ink);padding:8px 14px;z-index:200}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:100;background:var(--ink);color:var(--white);border-bottom:1px solid var(--line-ink)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:60px}
+.nav-name{font-weight:700;font-stretch:112%;text-decoration:none;white-space:nowrap}
+.nav-in nav{min-width:0}
+.nav-links{display:flex;gap:28px;list-style:none;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{text-decoration:none;font-size:16px;opacity:.78;white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent}
+.nav-links a:hover,.nav-links a[aria-current="true"]{opacity:1;border-bottom-color:var(--marigold)}
+
+/* ---------- hero ---------- */
+.hero{background:var(--ink);color:var(--white);padding:72px 0 88px}
+.hero-name{font-weight:750;font-stretch:125%;font-size:clamp(52px,11.2vw,176px);line-height:.92;letter-spacing:-.03em}
+.hero-kn{font-weight:400;font-stretch:100%;font-size:clamp(30px,5.6vw,84px);line-height:1.25;color:var(--marigold);margin-top:10px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:start;margin-top:56px}
+.hero-intro{font-size:22px;line-height:1.45;max-width:30em}
+.hero-role{margin-top:20px;color:rgba(255,255,255,.72);max-width:34em}
+.hero-person{display:flex;gap:20px;align-items:center;margin-top:32px}
+.hero-photo{width:96px;height:96px;border-radius:14px;object-fit:cover;flex-shrink:0;border:2px solid var(--marigold)}
+.hero-facts{list-style:none;display:grid;grid-template-columns:repeat(2,auto);gap:2px 24px;font-size:16px;white-space:nowrap;color:rgba(255,255,255,.78)}
+.hero-facts b{color:var(--white);font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{display:inline-block;font:inherit;font-size:17px;font-weight:600;text-decoration:none;padding:11px 22px 9px;border-radius:8px;border:2px solid var(--marigold);cursor:pointer;transition:background .15s,color .15s}
+.btn-fill{background:var(--marigold);color:var(--ink)}
+.btn-fill:hover{background:#FFC033}
+.btn-line{background:transparent;color:var(--white);border-color:var(--line-ink)}
+.btn-line:hover{border-color:var(--marigold)}
+
+/* sandhi demo */
+.sandhi{background:var(--ink-2);border-radius:18px;padding:28px 28px 24px}
+.sandhi-title{font-size:16px;color:rgba(255,255,255,.72)}
+.sandhi-title b{color:var(--white);font-weight:600}
+.sandhi-stage{display:grid;place-items:center;height:168px;margin:8px 0 4px;font-size:clamp(40px,5.4vw,68px);line-height:1.3}
+.sandhi-stage>*{grid-area:1/1}
+.s-joined{transition:opacity .35s,transform .45s}
+.s-split{display:flex;align-items:center;gap:.35em;opacity:0;transition:opacity .4s .15s}
+.s-part{transition:transform .55s cubic-bezier(.2,.8,.2,1) .1s}
+.s-part-a{transform:translateX(.5em)}
+.s-part-b{transform:translateX(-.5em)}
+.s-plus{color:var(--kumkum);background:var(--white);width:.9em;height:.9em;border-radius:50%;display:grid;place-items:center;font-size:.5em;font-weight:700;line-height:1;padding-top:.12em;transform:scale(0);transition:transform .35s .3s}
+.sandhi.is-split .s-joined{opacity:0;transform:scale(1.06)}
+.sandhi.is-split .s-split{opacity:1}
+.sandhi.is-split .s-part{transform:none}
+.sandhi.is-split .s-plus{transform:scale(1)}
+.sandhi-gloss{min-height:3.1em;font-size:16px;color:rgba(255,255,255,.78);border-top:1px solid var(--line-ink);padding-top:14px}
+.sandhi-gloss b{color:var(--marigold);font-weight:600}
+.sandhi-words{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font:inherit;font-size:17px;line-height:1.3;color:var(--white);background:transparent;border:1px solid var(--line-ink);border-radius:999px;padding:7px 16px 4px;cursor:pointer}
+.chip:hover{border-color:var(--marigold)}
+.chip[aria-pressed="true"]{background:var(--marigold);border-color:var(--marigold);color:var(--ink);font-weight:600}
+
+/* ---------- sections ---------- */
+.sec{padding:96px 0}
+.sec-alt{background:var(--white)}
+.sec-title{font-weight:700;font-stretch:118%;font-size:clamp(34px,4.6vw,56px);line-height:1.05;letter-spacing:-.02em}
+.sec-lede{margin-top:16px;max-width:38em;color:var(--slate)}
+.sec-body{margin-top:56px}
+
+/* experience */
+.job{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;padding:40px 0;border-top:2px solid var(--ink)}
+.job-when{font-weight:700;font-stretch:112%;font-size:20px}
+.job-org{color:var(--slate);margin-top:4px;font-size:17px}
+.job-role{font-size:28px;font-weight:700;line-height:1.15}
+.job-list{margin-top:16px;padding-left:1.1em;max-width:40em}
+.job-list li{margin-bottom:8px}
+.job-list li::marker{color:var(--marigold)}
+.work{margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.work-title{font-size:21px;font-weight:700;line-height:1.25}
+.flag{display:inline-block;font-size:14px;font-weight:600;background:var(--marigold);color:var(--ink);border-radius:4px;padding:3px 8px 0;margin-left:8px;vertical-align:.12em}
+.stack{margin-top:12px;font-size:16px;color:var(--slate)}
+
+.gains{margin-top:20px;display:grid;gap:14px;max-width:40em}
+.gain{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:16px;align-items:center;font-size:16px}
+.gain-bar{height:14px;border-radius:7px;background:linear-gradient(to right,var(--ink) 0 var(--from),var(--marigold) var(--from) var(--to),var(--line) var(--to))}
+.gain-num{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.gain-num span{font-weight:400;color:var(--slate)}
+
+.scores{margin-top:20px;border-collapse:collapse;width:100%;max-width:40em;font-size:16px;font-variant-numeric:tabular-nums}
+.scores caption{text-align:left;color:var(--slate);padding-bottom:8px}
+.scores th,.scores td{padding:9px 12px 6px;border-bottom:1px solid var(--line);text-align:right}
+.scores th:first-child,.scores td:first-child{text-align:left;padding-left:0}
+.scores thead th{font-weight:600;border-bottom:2px solid var(--ink)}
+.scores tbody th{font-weight:500}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.filter{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px 5px;cursor:pointer}
+.filter:hover{border-color:var(--ink)}
+.filter[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.filter span{opacity:.6;margin-left:4px;font-variant-numeric:tabular-nums}
+.pgroup{margin-top:48px}
+.pgroup[hidden]{display:none}
+.pgroup-title{font-size:22px;font-weight:700;font-stretch:112%;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.plist{list-style:none}
+.proj{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.9fr) minmax(0,1fr);gap:8px 32px;padding:20px 0 18px;border-bottom:1px solid var(--line);align-items:start}
+.proj-name{font-size:19px;font-weight:700;line-height:1.25}
+.proj-name a{text-decoration:underline;text-decoration-color:var(--marigold);text-decoration-thickness:2px;text-underline-offset:4px}
+.proj-name a:hover{background:var(--marigold)}
+.pgroup-note{font-size:16px;font-weight:400;font-stretch:100%;color:var(--slate);margin-left:10px}
+.proj-stack{font-size:15px;color:var(--slate);margin-top:4px}
+.proj-desc{font-size:16.5px;color:#3A3D5C}
+.proj-result{font-size:15px;font-weight:600;justify-self:end;text-align:right;font-variant-numeric:tabular-nums}
+.proj-result span{display:inline-block;background:#FDEFC8;border-radius:4px;padding:3px 8px 0;margin:0 0 4px 4px}
+.more{margin-top:40px}
+.link{font-weight:600;text-decoration:underline;text-decoration-color:var(--marigold);text-decoration-thickness:2px;text-underline-offset:4px}
+.link:hover{background:var(--marigold)}
+
+/* research */
+.patent{background:var(--ink);color:var(--white);border-radius:18px;padding:40px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 48px;align-items:end}
+.patent-kicker{color:var(--marigold);font-weight:600}
+.patent-title{font-size:clamp(24px,3vw,34px);font-weight:700;line-height:1.15;margin-top:8px;max-width:22em}
+.patent-desc{margin-top:14px;color:rgba(255,255,255,.78);max-width:38em}
+.patent-meta{font-size:16px;color:rgba(255,255,255,.78);font-variant-numeric:tabular-nums}
+.patent-meta b{display:block;color:var(--white);font-size:22px;font-weight:700}
+.pubs{margin-top:56px}
+.pub-year{font-size:22px;font-weight:700;font-stretch:112%;padding-bottom:12px;border-bottom:2px solid var(--ink);margin-top:40px}
+.pub-list{list-style:none}
+.pub{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:4px 40px;padding:16px 0 14px;border-bottom:1px solid var(--line)}
+.pub-title{font-weight:600;line-height:1.35}
+.pub-venue{font-size:16px;color:var(--slate)}
+
+/* skills + education */
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:72px}
+.sub{font-size:26px;font-weight:700;font-stretch:112%;margin-bottom:8px}
+.defs{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 24px}
+.defs dt,.defs dd{padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.defs dt{font-weight:700}
+.defs dd{color:#3A3D5C}
+.edu{list-style:none}
+.edu li{padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.edu b{display:block;font-weight:700}
+.edu span{color:var(--slate);font-size:16px}
+
+/* contact */
+.contact{background:var(--ink);color:var(--white);padding:104px 0 96px}
+.contact-title{font-weight:700;font-stretch:118%;font-size:clamp(34px,4.6vw,56px);line-height:1.05;letter-spacing:-.02em}
+.contact-mail{display:inline-block;margin-top:28px;font-weight:600;font-size:clamp(20px,4.2vw,52px);line-height:1.2;color:var(--marigold);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;overflow-wrap:anywhere}
+.contact-mail:hover{color:var(--white)}
+.contact-rest{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:36px;list-style:none;font-size:19px}
+.contact-rest a{text-decoration:underline;text-decoration-color:var(--line-ink);text-underline-offset:5px}
+.contact-rest a:hover{text-decoration-color:var(--marigold)}
+.foot{background:var(--ink);color:rgba(255,255,255,.6);border-top:1px solid var(--line-ink);font-size:15px;padding:22px 0}
+.foot-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 24px}
+
+/* ---------- responsive ---------- */
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .job{grid-template-columns:1fr;gap:16px}
+  .proj{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+  .proj-result{grid-column:1/-1;justify-self:start;text-align:left}
+  .proj-result span{margin:0 4px 4px 0}
+  .two{grid-template-columns:1fr;gap:56px}
+  .patent{grid-template-columns:1fr;align-items:start}
+}
+@media(max-width:640px){
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  .hero{padding:48px 0 64px}
+  .hero-intro{font-size:20px}
+  .sec{padding:64px 0}
+  .sec-body{margin-top:36px}
+  .nav-links{gap:20px}
+  .hero-facts{white-space:normal;grid-template-columns:1fr}
+  .sandhi{padding:22px 20px 20px}
+  .sandhi-stage{height:132px}
+  .gain{grid-template-columns:1fr auto;gap:6px 12px}
+  .gain-bar{grid-column:1/-1;grid-row:2}
+  .proj{grid-template-columns:1fr}
+  .pub{grid-template-columns:1fr}
+  .defs{grid-template-columns:1fr}
+  .defs dt{border-bottom:0;padding-bottom:0}
+  .defs dd{padding-top:2px}
+  .patent{padding:28px 24px}
+  .scores th,.scores td{padding-left:6px;padding-right:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important}
 }
 </style>
 </head>
 <body>
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-  <div id="cursor-label"></div>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav id="navbar">
-  <a href="#hero" class="nav-logo">Y<span>.</span>Poojary</a>
-  <ul class="nav-links">
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#publications">Research</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
-    <span></span><span></span><span></span>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="nav-name" href="#top">Yathish Poojary</a>
+    <nav aria-label="Sections">
+      <ul class="nav-links">
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </div>
-</nav>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#skills" onclick="closeMenu()">Skills</a>
-  <a href="#experience" onclick="closeMenu()">Experience</a>
-  <a href="#projects" onclick="closeMenu()">Projects</a>
-  <a href="#publications" onclick="closeMenu()">Research</a>
-  <a href="#contact" onclick="closeMenu()">Contact</a>
-</div>
+</header>
 
-<section id="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-inner" style="display:flex;align-items:center;gap:60px;flex-wrap:wrap">
+<main id="main">
 
-    <div style="flex:1;min-width:280px">
-      <div class="hero-tag">AI/ML Software Engineer II &middot; AI &middot; ML &middot; NLP &middot; Python</div>
-      <h1>Yathish<br><em>Poojary</em></h1>
-      <p class="hero-desc">AI/ML Software Engineer II with <span id="exp-years-desc"></span> years of experience designing, building, and deploying machine learning systems at scale. Specialized in <strong>Artificial Intelligence</strong>, <strong>Machine Learning</strong>, <strong>Natural Language Processing</strong>, and <strong>Deep Learning</strong> &mdash; with hands-on expertise in transformer-based multilingual translation for Indian languages, GPU-accelerated model deployment, and production ML pipelines built for government-backed language technology initiatives.</p>
-      <div class="hero-cta">
-        <a href="mailto:yathishmajur.1998@gmail.com" class="btn btn-primary btn-cta" data-label="SAY HELLO">Get in touch</a>
-        <a href="https://github.com/YathishPoojary1998" target="_blank" class="btn btn-ghost btn-cta" data-label="GITHUB">GitHub</a>
-        <a href="https://www.linkedin.com/in/yathish-poojary-b254341a8" target="_blank" class="btn btn-ghost btn-cta" data-label="LINKEDIN">LinkedIn</a>
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1 class="hero-name">Yathish Poojary</h1>
+    <p class="hero-kn" lang="kn" aria-hidden="true">ಯತೀಶ್ ಪೂಜಾರಿ</p>
+
+    <div class="hero-grid">
+      <div>
+        <p class="hero-intro">I build machine learning systems for Indian languages: translation between Kannada, Hindi and Tamil, taggers and parsers for Kannada, and the pipelines that run them in production.</p>
+        <p class="hero-role">AI/ML Software Engineer II at ADVT Group in Bengaluru. Before that, nearly four years at Manipal Institute of Technology on language technology backed by MeitY.</p>
+
+        <div class="hero-person">
+          <img class="hero-photo" src="./img/profile.png" alt="Portrait of Yathish Poojary" width="96" height="96">
+          <ul class="hero-facts">
+            <li><b id="exp-years">4.3</b> years of experience</li>
+            <li><b>11</b> publications</li>
+            <li><b>1</b> patent filed</li>
+            <li><b>25+</b> GitHub repos</li>
+          </ul>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-fill" href="mailto:yathishmajur.1998@gmail.com">Email me</a>
+          <a class="btn btn-line" href="https://github.com/YathishPoojary1998" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-line" href="https://www.linkedin.com/in/yathish-poojary-b254341a8" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
       </div>
-      <div class="hero-stats">
-        <div class="stat"><div class="stat-num" id="exp-years-stat"></div><div class="stat-label">Years Experience</div></div>
-        <div class="stat"><div class="stat-num">11<span>+</span></div><div class="stat-label">Publications</div></div>
-        <div class="stat"><div class="stat-num">1</div><div class="stat-label">Patent Filed</div></div>
-        <div class="stat"><div class="stat-num">25<span>+</span></div><div class="stat-label">GitHub Repos</div></div>
-      </div>
+
+      <figure class="sandhi" id="sandhi">
+        <figcaption class="sandhi-title"><b>Sandhi splitting</b>, the idea behind my patent filing. Pick a Kannada word to split it.</figcaption>
+        <div class="sandhi-stage" lang="kn" aria-live="polite">
+          <span class="s-joined" id="sJoined">ದೇವಾಲಯ</span>
+          <span class="s-split" aria-hidden="true">
+            <span class="s-part s-part-a" id="sA">ದೇವ</span>
+            <span class="s-plus">+</span>
+            <span class="s-part s-part-b" id="sB">ಆಲಯ</span>
+          </span>
+        </div>
+        <p class="sandhi-gloss" id="sGloss"></p>
+        <div class="sandhi-words" id="sWords" lang="kn"></div>
+      </figure>
     </div>
-
-    <div style="flex-shrink:0;padding-bottom:40px">
-      <div class="profile-photo-wrap" id="profileWrap">
-        <div class="aura-ring aura-ring-1"></div>
-        <div class="aura-ring aura-ring-2"></div>
-        <div class="aura-ring aura-ring-3"></div>
-        <div class="photo-glint"></div>
-        <img src="./img/profile.jpeg" alt="Yathish Poojary" style="width:260px;height:260px;border-radius:50%;object-fit:cover;border:3px solid #00e5c3;box-shadow:0 0 40px rgba(0,229,195,0.15);display:block;position:relative;z-index:1"/>
-        <div class="photo-label">Yathish Poojary<br>AI/ML Software Engineer II</div>
-      </div>
-    </div>
-
   </div>
 </section>
-<div class="divider"></div>
-<section id="skills">
-  <div class="section-label">What I work with</div>
-  <h2>Technical <em>Expertise</em></h2>
-  <div class="skills-grid reveal">
-    <div class="skill-card"><div class="skill-icon">&#129504;</div><div class="skill-title">NLP &amp; Machine Learning</div><div class="skill-tags"><span class="tag">AI</span><span class="tag">Machine Learning</span><span class="tag">NLP</span><span class="tag">mT5</span><span class="tag">IndicBERT</span><span class="tag">IndicTrans</span><span class="tag">XLM-RoBERTa</span><span class="tag">NLLB</span><span class="tag">Bhashaverse</span></div></div>
-    <div class="skill-card"><div class="skill-icon">&#9889;</div><div class="skill-title">Deep Learning Frameworks</div><div class="skill-tags"><span class="tag">PyTorch</span><span class="tag">Fairseq</span><span class="tag">Transformers</span><span class="tag">HuggingFace</span><span class="tag">GPU Training</span></div></div>
-    <div class="skill-card"><div class="skill-icon">&#128013;</div><div class="skill-title">Languages &amp; Data</div><div class="skill-tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">HTML</span></div></div>
-    <div class="skill-card"><div class="skill-icon">&#128268;</div><div class="skill-title">APIs &amp; Deployment</div><div class="skill-tags"><span class="tag">Flask</span><span class="tag">RESTful APIs</span><span class="tag">GPU Cloud</span><span class="tag">Ubuntu</span></div></div>
-    <div class="skill-card"><div class="skill-icon">&#128202;</div><div class="skill-title">Metrics &amp; Visualization</div><div class="skill-tags"><span class="tag">BLEU</span><span class="tag">ChrF</span><span class="tag">TER</span><span class="tag">COMET</span><span class="tag">WandB</span><span class="tag">Matplotlib</span><span class="tag">LaTeX</span></div></div>
-    <div class="skill-card"><div class="skill-icon">&#127760;</div><div class="skill-title">Indian Languages</div><div class="skill-tags"><span class="tag">Kannada</span><span class="tag">Hindi</span><span class="tag">Tamil</span><span class="tag">Tulu</span><span class="tag">English</span></div></div>
-  </div>
-</section>
-<div class="divider"></div>
-<section id="experience">
-  <div class="section-label">Career</div>
-  <h2>Work <em>Experience</em></h2>
-  <div class="timeline">
-    <div class="timeline-item reveal">
-      <div class="timeline-dot"></div>
-      <div class="timeline-period">05/2026 &mdash; Present</div>
-      <div class="timeline-role">AI/ML Software Engineer II</div>
-      <div class="timeline-org">ADVT Group &middot; Bengaluru, Karnataka (Hybrid)</div>
-      <div class="timeline-body">
-        <ul>
-          <li>Design, build, and deploy <strong>production-grade machine learning models and systems</strong> that solve real-world problems at scale.</li>
-          <li>Work across <strong>data pipelines, model training, and production infrastructure</strong> to deliver end-to-end ML solutions.</li>
-          <li>Collaborate with cross-functional teams to take ML capabilities from research and prototyping to deployment.</li>
-        </ul>
-        <div style="font-family:'DM Mono',monospace;font-size:11px;color:#00e5c3;margin-top:10px">Machine Learning &middot; Data Pipelines &middot; Production ML &middot; Deep Learning</div>
-      </div>
-    </div>
-    <div class="timeline-item reveal">
-      <div class="timeline-dot"></div>
-      <div class="timeline-period">09/2022 &mdash; 05/2026</div>
-      <div class="timeline-role">Senior Software Engineer</div>
-      <div class="timeline-org">Manipal Institute of Technology, Udupi, Karnataka</div>
-      <div class="timeline-body">
-        <div style="margin-bottom:28px">
-          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:#e8eaed;margin-bottom:10px">Multilingual Machine Translation Systems (Tamil&ndash;Kannada, Hindi&ndash;Kannada)</div>
-          <ul>
-            <li>Designed and deployed transformer-based MT systems using <strong>Bhashaverse</strong>, <strong>IndicTrans</strong>, and <strong>NLLB</strong>, building scalable end-to-end Text-to-Text pipelines integrated via RESTful Flask APIs.</li>
-            <li>Optimized GPU-based training workflows and enhanced translation quality using <strong>BLEU</strong>, <strong>ChrF</strong>, <strong>TER</strong> and <strong>COMET</strong> metrics, contributing to government-supported MT initiatives under <strong>MeitY</strong>.</li>
-            <li>Built bidirectional MT systems for Tamil&ndash;Kannada, Kannada&ndash;Tamil, Hindi&ndash;Kannada, and Kannada&ndash;Hindi language pairs.</li>
-          </ul>
-          <div style="font-family:'DM Mono',monospace;font-size:11px;color:#00e5c3;margin-top:10px">Python &middot; PyTorch &middot; HuggingFace Transformers &middot; Flask &middot; GPU</div>
-        </div>
-        <div style="margin-bottom:28px">
-          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:#e8eaed;margin-bottom:10px">POS &amp; Chunk Tagging for Kannada</div>
-          <ul>
-            <li>Developed transformer-based models for <strong>Part-of-Speech (POS) tagging</strong> and <strong>Chunk prediction</strong> for the Kannada language.</li>
-            <li>Implemented token classification pipelines using <strong>IndicBERT</strong> and <strong>XLM-RoBERTa</strong>, improving POS tagging accuracy from <strong>78% to 94.68%</strong> and Chunk tagging accuracy from <strong>76% to 95.66%</strong> through fine-tuning and model optimization.</li>
-          </ul>
-          <div style="font-family:'DM Mono',monospace;font-size:11px;color:#00e5c3;margin-top:10px">Python &middot; PyTorch &middot; Transformers &middot; IndicBERT &middot; XLM-RoBERTa</div>
-        </div>
-        <div style="margin-bottom:28px">
-          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:#e8eaed;margin-bottom:10px">Kannada Sandhi Splitter <span style="font-family:'DM Mono',monospace;font-size:10px;color:#00e5c3;border:1px solid rgba(0,229,195,0.3);padding:2px 8px;border-radius:2px;margin-left:8px;font-weight:400">Patent Filed</span></div>
-          <ul>
-            <li>Built an automated <strong>Sandhi identification and splitting system</strong> for Kannada using computational linguistic techniques.</li>
-            <li>Designed rule-based approaches, achieving <strong>100% accuracy</strong> in Sandhi identification.</li>
-            <li>Filed patent under <strong>Manipal Academy of Higher Education</strong> (Application No. 202341057920).</li>
-          </ul>
-          <div style="font-family:'DM Mono',monospace;font-size:11px;color:#00e5c3;margin-top:10px">Python &middot; NLP &middot; Rule-based</div>
+
+<section class="sec sec-alt" id="experience">
+  <div class="wrap">
+    <h2 class="sec-title">Experience</h2>
+
+    <div class="sec-body">
+      <article class="job">
+        <div>
+          <p class="job-when">May 2026 to now</p>
+          <p class="job-org">ADVT Group<br>Bengaluru, Karnataka (hybrid)</p>
         </div>
         <div>
-          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:#e8eaed;margin-bottom:10px">Other Contributions</div>
-          <ul>
-            <li>Mentored junior engineers on ML model development, deployment practices, and project familiarization.</li>
-            <li>Actively developed open-source NLP utilities and contributed to government-backed language technology initiatives.</li>
-            <li>Co-authored 11+ research publications presented at international conferences and an arXiv paper.</li>
+          <h3 class="job-role">AI/ML Software Engineer II</h3>
+          <ul class="job-list">
+            <li>Design, build and deploy production-grade machine learning models and systems that solve real-world problems at scale.</li>
+            <li>Work across data pipelines, model training and production infrastructure to deliver end-to-end ML solutions.</li>
+            <li>Collaborate with cross-functional teams to take ML capabilities from research and prototyping to deployment.</li>
           </ul>
+          <p class="stack">LLM agents, pydantic-ai, Azure AI Foundry, FastAPI, React, PostgreSQL, Redis</p>
         </div>
-      </div>
+      </article>
+
+      <article class="job">
+        <div>
+          <p class="job-when">Sep 2022 to May 2026</p>
+          <p class="job-org">Manipal Institute of Technology<br>Udupi, Karnataka</p>
+        </div>
+        <div>
+          <h3 class="job-role">Senior Software Engineer</h3>
+
+          <div class="work">
+            <h4 class="work-title">Machine translation for Tamil, Hindi and Kannada</h4>
+            <ul class="job-list">
+              <li>Designed and deployed transformer-based translation systems using Bhashaverse, IndicTrans and NLLB, with end-to-end text pipelines served through RESTful Flask APIs.</li>
+              <li>Optimized GPU training workflows and tracked quality with BLEU, ChrF, TER and COMET, contributing to government-supported translation initiatives under MeitY.</li>
+              <li>Built systems in both directions for Tamil and Kannada, and for Hindi and Kannada.</li>
+            </ul>
+            <table class="scores">
+              <caption>Scores for the four translation directions</caption>
+              <thead><tr><th scope="col">Direction</th><th scope="col">BLEU</th><th scope="col">ChrF</th><th scope="col">COMET</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Kannada to Hindi</th><td>22.76</td><td>49.37</td><td>0.754</td></tr>
+                <tr><th scope="row">Hindi to Kannada</th><td>16.08</td><td>53.85</td><td>0.8472</td></tr>
+                <tr><th scope="row">Kannada to Tamil</th><td>11.3</td><td>48.00</td><td>0.8353</td></tr>
+                <tr><th scope="row">Tamil to Kannada</th><td>11.4</td><td>45.9</td><td>0.7917</td></tr>
+              </tbody>
+            </table>
+            <p class="stack">Python, PyTorch, HuggingFace Transformers, Flask, GPU</p>
+          </div>
+
+          <div class="work">
+            <h4 class="work-title">POS and chunk tagging for Kannada</h4>
+            <ul class="job-list">
+              <li>Developed transformer-based models for part-of-speech tagging and chunk prediction in Kannada.</li>
+              <li>Built token classification pipelines on IndicBERT and XLM-RoBERTa, and raised accuracy through fine-tuning and model optimization.</li>
+            </ul>
+            <div class="gains">
+              <div class="gain">
+                <span>POS tagging</span>
+                <div class="gain-bar" style="--from:78%;--to:94.68%" role="img" aria-label="Accuracy raised from 78% to 94.68%"></div>
+                <span class="gain-num"><span>78% to</span> 94.68%</span>
+              </div>
+              <div class="gain">
+                <span>Chunk tagging</span>
+                <div class="gain-bar" style="--from:76%;--to:95.66%" role="img" aria-label="Accuracy raised from 76% to 95.66%"></div>
+                <span class="gain-num"><span>76% to</span> 95.66%</span>
+              </div>
+            </div>
+            <p class="stack">Python, PyTorch, Transformers, IndicBERT, XLM-RoBERTa</p>
+          </div>
+
+          <div class="work">
+            <h4 class="work-title">Kannada Sandhi splitter <span class="flag">Patent filed</span></h4>
+            <ul class="job-list">
+              <li>Built an automated Sandhi identification and splitting system for Kannada using computational linguistic techniques.</li>
+              <li>Designed rule-based approaches that reached 100% accuracy in Sandhi identification.</li>
+              <li>Filed a patent under Manipal Academy of Higher Education (application no. 202341057920).</li>
+            </ul>
+            <p class="stack">Python, NLP, rule-based methods</p>
+          </div>
+
+          <div class="work">
+            <h4 class="work-title">Other contributions</h4>
+            <ul class="job-list">
+              <li>Mentored junior engineers on ML model development, deployment practices and project onboarding.</li>
+              <li>Developed open-source NLP utilities and contributed to government-backed language technology initiatives.</li>
+              <li>Co-authored 11 research publications, presented at international conferences and on arXiv.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
-<div class="divider"></div>
-<section id="projects">
-  <div class="section-label">Open Source</div>
-  <h2>GitHub <em>Projects</em></h2>
-  <p style="font-size:16px;color:#6b7280;max-width:720px;margin-bottom:48px;line-height:1.8">A collection of projects built during my work at Manipal Institute of Technology as well as personal creations. The NLP, Machine Translation, Encoding &amp; Converters, API development, and Kannada Dictionary Scraper were developed as part of research and production work at MIT. The remaining tools like games, and general scrapers reflect my own explorations and interests outside of work.</p>
-  <div class="project-category reveal">
-    <div class="category-header"><span class="category-label">Machine Translation</span><div class="category-line"></div></div>
-    <div class="projects-grid">
-      <div class="project-card"><div class="project-badge">Kan&rarr;Hin: BLEU 22.76 &middot; ChrF 49.37 &middot; COMET 0.754 &nbsp;|&nbsp; Hin&rarr;Kan: BLEU 16.08 &middot; ChrF 53.85 &middot; COMET 0.8472</div><div class="project-lang"><span class="lang-dot"></span>Python &middot; Jupyter Notebook</div><div class="project-title">Neural Machine Translation &mdash; Hindi</div><div class="project-desc">Deep learning model for bidirectional Hindi translation using neural networks, offering accurate and context-aware translations for Hindi and other languages.</div><div class="project-link"><a href="https://github.com/YathishPoojary1998/Neural-Machine-Translation-Hindi" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div></div>
-      <div class="project-card"><div class="project-badge">Kan&rarr;Tam: BLEU 11.3 &middot; ChrF 48.00 &middot; COMET 0.8353 &nbsp;|&nbsp; Tam&rarr;Kan: BLEU 11.4 &middot; ChrF 45.9 &middot; COMET 0.7917</div><div class="project-lang"><span class="lang-dot"></span>Python &middot; Jupyter Notebook &middot; Shell</div><div class="project-title">Neural Machine Translation &mdash; Tamil</div><div class="project-desc">Deep learning model for Tamil translation using IndicTrans training pipeline with BPE tokenization, inference scripts, and Flask interface.</div><div class="project-link"><a href="https://github.com/YathishPoojary1998/Neural-Machine-Translation-Tamil" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div></div>
-      <div class="project-card"><div class="project-lang"><span class="lang-dot"></span>Python</div><div class="project-title">Language Translation Extensions</div><div class="project-desc">Browser or application extensions for language translation, enabling real-time translation capabilities for Indian language content across platforms.</div><div class="project-link"><a href="https://github.com/YathishPoojary1998/Language-Translation-Extensions" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div></div>
-      <div class="project-card"><div class="project-lang"><span class="lang-dot"></span>Python</div><div class="project-title">Google Cloud Translate &mdash; Batch Translation</div><div class="project-desc">Script for batch text translation using the Google Cloud Translate API, enabling efficient bulk translation of large datasets for NLP workflows.</div><div class="project-link"><a href="https://github.com/YathishPoojary1998/Google-Cloud-Translate-API-Script-for-Batch-Text-Translation" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div></div>
-      <div class="project-card"><div class="project-lang"><span class="lang-dot"></span>Python</div><div class="project-title">Batch Translation &mdash; Microsoft Translator API</div><div class="project-desc">Batch text translation tool using the Microsoft Translator API, designed for large-scale translation tasks in multilingual NLP research pipelines.</div><div class="project-link"><a href="https://github.com/YathishPoojary1998/Batch-Text-Translation-Using-Microsoft-Translator-API" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div></div>
-    </div>
-  </div>
 
-  <!-- ── NLP Tools ── -->
-  <div class="project-category reveal">
-    <div class="category-header"><span class="category-label">NLP Tools</span><div class="category-line"></div></div>
-    <div class="projects-grid">
-
-      <!-- existing 4 cards -->
-      <div class="project-card"><div class="project-badge">Accuracy 94.68%</div><div class="project-lang"><span class="lang-dot"></span>Python &middot; Jupyter Notebook</div><div class="project-title">BERT POS Tagger</div><div class="project-desc">Part-of-speech tagging tool using BERT to accurately predict grammatical categories of each word in a sentence using pre-trained BERT representations.</div><div class="project-link"><a href="https://github.com/YathishPoojary1998/BERT-POSTAGGER" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div></div>
-
-      <!-- ── NEW CARD: Kannada Chunk Tagging ── -->
-      <div class="project-card">
-        <div class="project-badge">Accuracy 95.66%</div>
-        <div class="project-lang"><span class="lang-dot"></span>Python &middot; XLM-RoBERTa</div>
-        <div class="project-title">Kannada Chunk Tagging</div>
-        <div class="project-desc">Chunk tagging system for Kannada using XLM-RoBERTa, identifying syntactic phrase boundaries (NP, VP, etc.) in Kannada text. Research published at CSCT 2025, NIT Sikkim.</div>
-        <div class="project-link"><a href="https://github.com/YathishPoojary1998/Kannada-Chunk-Tagging-using-XLM-RoBERTa" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div>
-      </div>
-
-      <div class="project-card"><div class="project-badge">Accuracy 100% &middot; Patent No. 202341057920</div><div class="project-lang"><span class="lang-dot"></span>Python</div><div class="project-title">Kannada Sandhi Splitter</div><div class="project-desc">Web-based tool to split compound Sandhi words in Kannada into their original components using linguistic algorithms. Directly supports the filed patent.</div><div class="project-link"><a href="https://github.com/YathishPoojary1998/Kannada-Sandhi-Splitter-Web" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div></div>
-     <div class="project-card">
-        <div class="project-badge">Accuracy 100%</div>
-        <div class="project-lang"><span class="lang-dot"></span>Python &middot; NLP</div>
-        <div class="project-title">NLP-Based Kannada Spell Checker</div>
-        <div class="project-desc">An NLP-based spell checking system for the Kannada language, identifying and correcting spelling errors in Kannada text. Research published at AI-HCSST 2026, ABV-IIITM Gwalior Campus, India.</div>
-        <div class="project-link"><a href="https://github.com/YathishPoojary1998/NLP-Based-Kannada-Spell-Check" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div>
-      </div>
-        <div class="project-card"><div class="project-badge">Accuracy 92.54%</div><div class="project-lang"><span class="lang-dot"></span>Python</div><div class="project-title">Morph Tool</div><div class="project-desc">Linguistic morphological analyzer that identifies roots, prefixes, suffixes, and grammatical features of words across multiple Indian languages.</div><div class="project-link"><a href="https://github.com/YathishPoojary1998/Morph-Tool" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div></div>
-      <div class="project-card"><div class="project-badge">Accuracy 92.66%</div><div class="project-lang"><span class="lang-dot"></span>Python</div><div class="project-title">Shallow Parser</div><div class="project-desc">Shallow parsing tool for chunking and identifying syntactic structure in sentences, useful for Indian language NLP preprocessing pipelines.</div><div class="project-link"><a href="https://github.com/YathishPoojary1998/Shallow-Parser" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div></div>
-
-
-      <!-- ── NEW CARD 1: Politeness Classification ── -->
-      <div class="project-card">
-        <div class="project-badge">Accuracy 87.7% &middot; 1.39M samples</div>
-        <div class="project-lang"><span class="lang-dot"></span>Python &middot; HuggingFace</div>
-        <div class="project-title">Politeness Classification &mdash; DistilBERT</div>
-        <div class="project-desc">Fine-tuned DistilBERT for 10-level politeness classification (P0&ndash;P9) on a large-scale annotated corpus of 1.39M samples. Applications in conversational AI, customer support, and social media moderation.</div>
-        <div class="project-link"><a href="https://github.com/YathishPoojary1998/Politeness-Classification-using-DistilBERT" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div>
-      </div>
-
-      <!-- ── NEW CARD 2: Kannada News Headline Generation ── -->
-      <div class="project-card">
-        <div class="project-badge">BLEU 63.0 &middot; 132K samples</div>
-        <div class="project-lang"><span class="lang-dot"></span>Python &middot; mT5 &middot; Seq2Seq</div>
-        <div class="project-title">Kannada News Headline Generation &mdash; mT5</div>
-        <div class="project-desc">Abstractive headline generation for Kannada news articles using fine-tuned mT5-large. Trained on 132K IndicNLG-style samples with beam search decoding, achieving a BLEU score of 63.0 for a low-resource language.</div>
-        <div class="project-link"><a href="https://github.com/YathishPoojary1998/Kannada-News-Headline-Generation-using-mT5" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div>
-      </div>
-
-      <!-- ── NEW CARD 3: Kannada Sentiment Analysis ── -->
-      <div class="project-card">
-        <div class="project-badge">Accuracy 71.9% &middot; XLM-RoBERTa</div>
-        <div class="project-lang"><span class="lang-dot"></span>Python &middot; Transformers</div>
-        <div class="project-title">Kannada Sentiment Analysis &mdash; IndicBERT &amp; XLM-RoBERTa</div>
-        <div class="project-desc">Transfer learning approach for Kannada sentiment analysis comparing IndicBERT and XLM-RoBERTa-base. Fine-tuned for multi-class sentiment classification, with findings published at ICONFEST 2025.</div>
-        <div class="project-link"><a href="https://github.com/YathishPoojary1998/Kannada-Sentiment-Analysis-using-IndicBERT-and-XLM-RoBERTa" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="project-category reveal">
-    <div class="category-header"><span class="category-label">Encoding &amp; Conversion Tools</span><div class="category-line"></div></div>
-    <div class="projects-grid">
-      <div class="project-card"><div class="project-badge">Accuracy 100%</div><div class="project-lang"><span class="lang-dot"></span>Python</div><div class="project-title">Shreelipi to Unicode Kannada Converter</div><div class="project-desc">Converts Kannada text from legacy Shreelipi font encoding to Unicode, standardizing text for modern NLP pipelines and digital applications.</div><div class="project-link"><a href="https://github.com/YathishPoojary1998/Shreelipi-to-Unicode-Kannada-Converter" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div></div>
-      <div class="project-card"><div class="project-badge">Accuracy 100%</div><div class="project-lang"><span class="lang-dot"></span>Python</div><div class="project-title">Unicode Kannada to Shreelipi Converter</div><div class="project-desc">Reverse conversion tool that converts Unicode Kannada text back to Shreelipi font encoding, supporting legacy document workflows and archival systems.</div><div class="project-link"><a href="https://github.com/YathishPoojary1998/Unicode-Kannada-to-Shreelipi-Convertor" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div></div>
-    </div>
-  </div>
-  <div class="project-category reveal">
-    <div class="category-header"><span class="category-label">APIs &amp; Web Scraping</span><div class="category-line"></div></div>
-    <div class="projects-grid">
-      <div class="project-card"><div class="project-lang"><span class="lang-dot"></span>Python &middot; Flask</div><div class="project-title">API for MITCSE Apps</div><div class="project-desc">Backend REST API built for MIT CSE department applications, providing endpoints that power NLP and language processing tools used across research projects.</div><div class="project-link"><a href="https://github.com/YathishPoojary1998/Api_for_MITCSE_apps" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div></div>
-      <div class="project-card"><div class="project-lang"><span class="lang-dot"></span>Python</div><div class="project-title">Kannada Dictionary Web Scraper</div><div class="project-desc">Web scraper for extracting Kannada dictionary data, useful for building linguistic datasets and language resources for NLP research.</div><div class="project-link"><a href="https://github.com/YathishPoojary1998/Kannada-Dictionary-Web-Scraper" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div></div>
-      <div class="project-card"><div class="project-lang"><span class="lang-dot"></span>Python</div><div class="project-title">Amazon Web Scraper</div><div class="project-desc">Web scraping tool for extracting product data from Amazon, demonstrating data collection and parsing skills using Python libraries.</div><div class="project-link"><a href="https://github.com/YathishPoojary1998/Amazon-Webscrapping" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div></div>
-      <div class="project-card"><div class="project-lang"><span class="lang-dot"></span>Python</div><div class="project-title">Job Scraper</div><div class="project-desc">Automated job listing scraper that collects and aggregates job postings from various sources, making job search data easily accessible and filterable.</div><div class="project-link"><a href="https://github.com/YathishPoojary1998/Job-Scraper-main" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div></div>
-    </div>
-  </div>
-  <div class="project-category reveal">
-    <div class="category-header"><span class="category-label">Games &amp; Fun Projects</span><div class="category-line"></div></div>
-    <div class="projects-grid">
-        <div class="project-card"><div class="project-lang"><span class="lang-dot-yellow"></span>Python &middot; Tkinter</div><div class="project-title">Chain Reaction Game</div><div class="project-desc">Classic Chain Reaction Board Game with turn-based multiplayer, dynamic grid mechanics, chain explosions, and interactive visuals, built using Python and Tkinter GUI.</div><div class="project-link"><a href="https://github.com/YathishPoojary1998/Classic-Chain-Reaction-board-game-in-Python" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div></div>
-      <div class="project-card"><div class="project-lang"><span class="lang-dot-yellow"></span>Python &middot; Tkinter</div><div class="project-title">Snake Game</div><div class="project-desc">Classic Snake Game with Pause/Resume, score tracking, and a polished game-over menu, built using Python and Tkinter GUI.</div><div class="project-link"><a href="https://github.com/YathishPoojary1998/Snake-Game-in-Python-using-Tkinter" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div></div>
-      <div class="project-card"><div class="project-lang"><span class="lang-dot-yellow"></span>Python &middot; Tkinter</div><div class="project-title">Simple Calculator</div><div class="project-desc">Clean and functional calculator application built with Python and Tkinter, featuring a polished UI for standard arithmetic operations.</div><div class="project-link"><a href="https://github.com/YathishPoojary1998/Simple-Calculator-Using-Tkinter" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div></div>
-      <div class="project-card"><div class="project-lang"><span class="lang-dot-yellow"></span>Python</div><div class="project-title">Simple Cricket Game</div><div class="project-desc">A fun text-based cricket simulation game built in Python, demonstrating game logic, randomization, and interactive terminal-based gameplay.</div><div class="project-link"><a href="https://github.com/YathishPoojary1998/Simple-Cricket-Game" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div></div>
-      <div class="project-card"><div class="project-lang"><span class="lang-dot-yellow"></span>Python</div><div class="project-title">Number Guessing Game</div><div class="project-desc">Interactive number guessing game with hints and score tracking, demonstrating core Python programming logic and user interaction.</div><div class="project-link"><a href="https://github.com/YathishPoojary1998/Number-Guessing-Game" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div></div>
-      <div class="project-card"><div class="project-lang"><span class="lang-dot-yellow"></span>Python</div><div class="project-title">Tower of Hanoi</div><div class="project-desc">Visual implementation of the classic Tower of Hanoi puzzle in Python, demonstrating recursion and algorithmic thinking.</div><div class="project-link"><a href="https://github.com/YathishPoojary1998/TowerofHanoi" target="_blank" class="btn-sm">View on GitHub &#8599;</a></div></div>
-    </div>
-  </div>
-  <div style="text-align:center;margin-top:16px"><a href="https://github.com/YathishPoojary1998" target="_blank" class="btn btn-ghost">View all repositories on GitHub</a></div>
-</section>
-<div class="divider"></div>
-<section id="publications">
-  <div class="section-label">Research</div>
-  <h2>Publications <em>&amp; Patent</em></h2>
-  <div class="patent-card reveal">
-    <div class="patent-number">Application No. 202341057920 &middot; Filed Aug 29, 2023</div>
-    <div class="patent-title">System and Method for Automated Sandhi Identification and Splitting</div>
-    <div class="patent-desc">A novel system for automatically identifying and splitting Sandhi using computational techniques, aimed at enhancing linguistic analysis and language processing tools for Indian languages. Assignee: Manipal Academy of Higher Education.</div>
-  </div>
-  <div class="pub-list">
-    <a href="https://arxiv.org/abs/2509.19941" target="_blank" class="pub-item reveal" style="text-decoration:none;color:inherit;cursor:pointer"><div class="pub-year">2025</div><div><div class="pub-title">CorIL: Towards Enriching Indian Language to Indian Language Parallel Corpora and Machine Translation Systems</div><div class="pub-venue">Soham Bhattacharjee, Yathish Poojary et al. &middot; arxiv.org/abs/2509.19941</div></div></a>
-    <div class="pub-item reveal"><div class="pub-year">2025</div><div><div class="pub-title">Evaluating Machine Translation Models: Kannada&ndash;Hindi and Hindi&ndash;Kannada Language Pair</div><div class="pub-venue">ICASET-2025, IFERP Academy, Chennai &middot; March 2025</div></div></div>
-    <div class="pub-item reveal"><div class="pub-year">2025</div><div><div class="pub-title">Translation Quality and Performance: Kannada&ndash;Tamil and Tamil&ndash;Kannada MT Models</div><div class="pub-venue">ICCIS 2025, BITS Pilani K.K. Birla Goa Campus &middot; Sept 2025</div></div></div>
-    <div class="pub-item reveal"><div class="pub-year">2025</div><div><div class="pub-title">Machine Translation in Kannada&ndash;English and English&ndash;Kannada: Performance and Quality Assessment</div><div class="pub-venue">ICSISCET 2025, Madhav Institute of Technology &amp; Science, Gwalior &middot; Nov 2025</div></div></div>
-    <div class="pub-item reveal"><div class="pub-year">2025</div><div><div class="pub-title">Evaluating Translation Accuracy for Kannada&ndash;Tulu and Tulu&ndash;Kannada with Google Translate</div><div class="pub-venue">SSIC 2025, Manipal University Jaipur &middot; Dec 2025</div></div></div>
-    <div class="pub-item reveal"><div class="pub-year">2025</div><div><div class="pub-title">A Transfer Learning Approach to Kannada Sentiment Analysis using IndicBERT and XLM-RoBERTa-Base</div><div class="pub-venue">ICONFEST 2025, JIS College of Engineering, Kalyani &middot; Dec 2025</div></div></div>
-    <div class="pub-item reveal"><div class="pub-year">2025</div><div><div class="pub-title">A Comprehensive Guide to Identification of Kannada Idioms</div><div class="pub-venue">SSIC 2025, Manipal University, Jaipur &middot; Dec 2025</div></div></div>
-    <div class="pub-item reveal"><div class="pub-year">2025</div><div><div class="pub-title">A Transformer-Based Approach for Effective Chunk Tagging in Kannada</div><div class="pub-venue">CSCT 2025, National Institute of Technology, Sikkim &middot; Dec 2025</div></div></div>
-    <div class="pub-item reveal"><div class="pub-year">2026</div><div><div class="pub-title">Kannada Spell Checker Using Natural Language Processing</div><div class="pub-venue">AI-HCSST 2026, ABV-IIITM Gwalior Campus, India &middot; March 2026</div></div></div>
-    <div class="pub-item reveal"><div class="pub-year">2026</div><div><div class="pub-title">Named Entity Recognition for Kannada Language using XLM-RoBERTa and IndicBERT</div><div class="pub-venue">AI-HCSST 2026, ABV-IIITM Gwalior Campus, India &middot; March 2026</div></div></div>
-    <a href="https://ieeexplore.ieee.org/iel8/11018833/11018886/11019026.pdf" 
-   target="_blank" 
-   class="pub-item reveal" 
-   style="text-decoration:none;color:inherit;cursor:pointer">
-
-    <div class="pub-year">2025</div>
-
+<section class="sec" id="skills">
+  <div class="wrap two">
     <div>
-        <div class="pub-title">
-            Automated Categorization and Analysis of Kannada News Content using Transformers
-        </div>
-
-        <div class="pub-venue">
-            INCIP-2025, Manipal Institute of Technology &middot; IEEE
-        </div>
+      <h2 class="sub">Skills</h2>
+      <dl class="defs">
+        <dt>AI agents and LLMs</dt><dd>LLM agents, pydantic-ai, Claude, Azure AI Foundry, model fine-tuning, retrieval, grounding and adversarial testing</dd>
+        <dt>NLP and ML</dt><dd>mT5, IndicBERT, IndicTrans, XLM-RoBERTa, NLLB, Bhashaverse</dd>
+        <dt>Deep learning</dt><dd>PyTorch, Fairseq, HuggingFace Transformers, GPU training</dd>
+        <dt>Languages and data</dt><dd>Python, TypeScript, Pandas, HTML, PostgreSQL, Redis</dd>
+        <dt>Full-stack</dt><dd>FastAPI backends, React and TSX frontends</dd>
+        <dt>APIs and deployment</dt><dd>FastAPI, Flask, RESTful APIs, OAuth2 and OIDC, GPU cloud, Ubuntu</dd>
+        <dt>Evaluation</dt><dd>BLEU, ChrF, TER, COMET, WandB, Matplotlib, LaTeX</dd>
+        <dt>Languages I work in</dt><dd>Kannada, Hindi, Tamil, Tulu, English</dd>
+      </dl>
     </div>
-</a>
+    <div id="education">
+      <h2 class="sub">Education</h2>
+      <ul class="edu">
+        <li><b>Master of Computer Application</b><span>NMAMIT, Nitte, 2019 to 2022</span></li>
+        <li><b>B.Sc. Mathematics and Statistics</b><span>Poorna Prajna College, Udupi, 2016 to 2019</span></li>
+      </ul>
+    </div>
   </div>
 </section>
-<div class="divider"></div>
-<section id="education">
-  <div class="section-label">Background</div>
-  <h2><em>Education</em></h2>
-  <div class="edu-grid reveal">
-    <div class="edu-card"><div class="edu-degree">Master of Computer Application</div><div class="edu-school">NMAMIT, Nitte</div><div class="edu-year">2019 &mdash; 2022</div></div>
-    <div class="edu-card"><div class="edu-degree">B.Sc. Mathematics &amp; Statistics</div><div class="edu-school">Poorna Prajna College, Udupi</div><div class="edu-year">2016 &mdash; 2019</div></div>
+
+<section class="sec sec-alt" id="projects">
+  <div class="wrap">
+    <h2 class="sec-title">Projects</h2>
+    <p class="sec-lede">The artificial intelligence projects are my current work at ADVT Group and are not public, so they have no links. The translation, NLP, encoding, API and Kannada dictionary projects came out of research and production work at Manipal Institute of Technology. The games and general scrapers are my own explorations outside work.</p>
+
+    <div class="filters" id="filters" role="group" aria-label="Filter projects">
+      <button class="filter" type="button" data-filter="all" aria-pressed="true">All<span>31</span></button>
+      <button class="filter" type="button" data-filter="ai" aria-pressed="false">Artificial intelligence<span>5</span></button>
+      <button class="filter" type="button" data-filter="mt" aria-pressed="false">Machine translation<span>5</span></button>
+      <button class="filter" type="button" data-filter="nlp" aria-pressed="false">NLP tools<span>9</span></button>
+      <button class="filter" type="button" data-filter="enc" aria-pressed="false">Encoding<span>2</span></button>
+      <button class="filter" type="button" data-filter="api" aria-pressed="false">APIs and scraping<span>4</span></button>
+      <button class="filter" type="button" data-filter="fun" aria-pressed="false">Games<span>6</span></button>
+    </div>
+
+    <div class="pgroup" data-cat="ai">
+      <h3 class="pgroup-title">Artificial intelligence<span class="pgroup-note">ADVT Group, Bengaluru</span></h3>
+      <ul class="plist">
+        <li class="proj">
+          <div><h4 class="proj-name">AI Screen Builder</h4><p class="proj-stack">Python, pydantic-ai, PostgreSQL, Redis, Azure AI Foundry</p></div>
+          <p class="proj-desc">Agent-based system that generates ERP screens with LLMs. Screens are published as data and served live, never redeployed as code. Built on a five-layer architecture, with fine-tuning explored in Azure AI Foundry to make the generated output more consistent.</p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name">BV-Agent, variance analysis</h4><p class="proj-stack">Python, LLM, retrieval</p></div>
+          <p class="proj-desc">Agent that computes and explains variances from ERP data. A deterministic Python pipeline does the calculation, and a router chooses between template text and a single LLM call for the explanation. Tested with unit, adversarial and historical benchmark suites.</p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name">Journal Preparation Assistant</h4><p class="proj-stack">Python, LLM agents</p></div>
+          <p class="proj-desc">Agent that helps prepare period-end journals in the ERP. I maintain its technical specification and requirements document.</p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name">Missing GRN Chaser</h4><p class="proj-stack">Python, LLM agents</p></div>
+          <p class="proj-desc">Agent for following up on missing goods received notes in the ERP. I wrote its requirements document.</p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name">ERP chat assistant</h4><p class="proj-stack">Python, FastAPI, React</p></div>
+          <p class="proj-desc">Chatbot for the ERP's AI platform. I own the chat harness work for its release.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="pgroup" data-cat="mt">
+      <h3 class="pgroup-title">Machine translation</h3>
+      <ul class="plist">
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Neural-Machine-Translation-Hindi" target="_blank" rel="noopener">Neural machine translation, Hindi</a></h4><p class="proj-stack">Python, Jupyter Notebook</p></div>
+          <p class="proj-desc">Deep learning model for translation between Hindi and Kannada in both directions, built for accurate, context-aware output.</p>
+          <p class="proj-result"><span>Kan to Hin, BLEU 22.76</span><span>Hin to Kan, COMET 0.8472</span></p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Neural-Machine-Translation-Tamil" target="_blank" rel="noopener">Neural machine translation, Tamil</a></h4><p class="proj-stack">Python, Jupyter Notebook, Shell</p></div>
+          <p class="proj-desc">Tamil translation model on the IndicTrans training pipeline, with BPE tokenization, inference scripts and a Flask interface.</p>
+          <p class="proj-result"><span>Kan to Tam, COMET 0.8353</span><span>Tam to Kan, BLEU 11.4</span></p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Language-Translation-Extensions" target="_blank" rel="noopener">Language translation extensions</a></h4><p class="proj-stack">Python</p></div>
+          <p class="proj-desc">Browser and application extensions that bring real-time translation of Indian language content to other platforms.</p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Google-Cloud-Translate-API-Script-for-Batch-Text-Translation" target="_blank" rel="noopener">Batch translation with Google Cloud Translate</a></h4><p class="proj-stack">Python</p></div>
+          <p class="proj-desc">Script for bulk translation of large datasets through the Google Cloud Translate API, for NLP workflows.</p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Batch-Text-Translation-Using-Microsoft-Translator-API" target="_blank" rel="noopener">Batch translation with Microsoft Translator</a></h4><p class="proj-stack">Python</p></div>
+          <p class="proj-desc">Batch translation tool on the Microsoft Translator API, designed for large-scale jobs in multilingual research pipelines.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="pgroup" data-cat="nlp">
+      <h3 class="pgroup-title">NLP tools</h3>
+      <ul class="plist">
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/BERT-POSTAGGER" target="_blank" rel="noopener">BERT POS tagger</a></h4><p class="proj-stack">Python, Jupyter Notebook</p></div>
+          <p class="proj-desc">Part-of-speech tagger that predicts the grammatical category of each word in a sentence from pre-trained BERT representations.</p>
+          <p class="proj-result"><span>Accuracy 94.68%</span></p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Kannada-Chunk-Tagging-using-XLM-RoBERTa" target="_blank" rel="noopener">Kannada chunk tagging</a></h4><p class="proj-stack">Python, XLM-RoBERTa</p></div>
+          <p class="proj-desc">Identifies syntactic phrase boundaries such as noun and verb phrases in Kannada text. Published at CSCT 2025, NIT Sikkim.</p>
+          <p class="proj-result"><span>Accuracy 95.66%</span></p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Kannada-Sandhi-Splitter-Web" target="_blank" rel="noopener">Kannada Sandhi splitter</a></h4><p class="proj-stack">Python</p></div>
+          <p class="proj-desc">Web tool that splits compound Sandhi words in Kannada into their original components using linguistic rules. Supports the filed patent.</p>
+          <p class="proj-result"><span>Accuracy 100%</span><span>Patent 202341057920</span></p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/NLP-Based-Kannada-Spell-Check" target="_blank" rel="noopener">Kannada spell checker</a></h4><p class="proj-stack">Python, NLP</p></div>
+          <p class="proj-desc">Finds and corrects spelling errors in Kannada text. Published at AI-HCSST 2026, ABV-IIITM Gwalior.</p>
+          <p class="proj-result"><span>Accuracy 100%</span></p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Morph-Tool" target="_blank" rel="noopener">Morph tool</a></h4><p class="proj-stack">Python</p></div>
+          <p class="proj-desc">Morphological analyzer that identifies roots, prefixes, suffixes and grammatical features of words across several Indian languages.</p>
+          <p class="proj-result"><span>Accuracy 92.54%</span></p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Shallow-Parser" target="_blank" rel="noopener">Shallow parser</a></h4><p class="proj-stack">Python</p></div>
+          <p class="proj-desc">Chunks sentences and identifies their syntactic structure, as a preprocessing step for Indian language NLP pipelines.</p>
+          <p class="proj-result"><span>Accuracy 92.66%</span></p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Politeness-Classification-using-DistilBERT" target="_blank" rel="noopener">Politeness classification with DistilBERT</a></h4><p class="proj-stack">Python, HuggingFace</p></div>
+          <p class="proj-desc">DistilBERT fine-tuned for ten levels of politeness on an annotated corpus of 1.39 million samples, for conversational AI, customer support and moderation.</p>
+          <p class="proj-result"><span>Accuracy 87.7%</span><span>1.39M samples</span></p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Kannada-News-Headline-Generation-using-mT5" target="_blank" rel="noopener">Kannada news headline generation with mT5</a></h4><p class="proj-stack">Python, mT5, Seq2Seq</p></div>
+          <p class="proj-desc">Abstractive headlines for Kannada news articles from a fine-tuned mT5-large, trained on 132K IndicNLG-style samples with beam search decoding.</p>
+          <p class="proj-result"><span>BLEU 63.0</span><span>132K samples</span></p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Kannada-Sentiment-Analysis-using-IndicBERT-and-XLM-RoBERTa" target="_blank" rel="noopener">Kannada sentiment analysis</a></h4><p class="proj-stack">Python, Transformers</p></div>
+          <p class="proj-desc">Transfer learning comparison of IndicBERT and XLM-RoBERTa-base for multi-class sentiment in Kannada. Published at ICONFEST 2025.</p>
+          <p class="proj-result"><span>Accuracy 71.9% with XLM-RoBERTa</span></p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="pgroup" data-cat="enc">
+      <h3 class="pgroup-title">Encoding and conversion</h3>
+      <ul class="plist">
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Shreelipi-to-Unicode-Kannada-Converter" target="_blank" rel="noopener">Shreelipi to Unicode Kannada converter</a></h4><p class="proj-stack">Python</p></div>
+          <p class="proj-desc">Converts Kannada text from the legacy Shreelipi font encoding to Unicode, so it can be used in modern NLP pipelines.</p>
+          <p class="proj-result"><span>Accuracy 100%</span></p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Unicode-Kannada-to-Shreelipi-Convertor" target="_blank" rel="noopener">Unicode Kannada to Shreelipi converter</a></h4><p class="proj-stack">Python</p></div>
+          <p class="proj-desc">The reverse conversion, for legacy document workflows and archival systems that still depend on Shreelipi.</p>
+          <p class="proj-result"><span>Accuracy 100%</span></p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="pgroup" data-cat="api">
+      <h3 class="pgroup-title">APIs and scraping</h3>
+      <ul class="plist">
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Api_for_MITCSE_apps" target="_blank" rel="noopener">API for MIT CSE apps</a></h4><p class="proj-stack">Python, Flask</p></div>
+          <p class="proj-desc">Backend REST API for the MIT CSE department, with endpoints that power NLP and language processing tools across research projects.</p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Kannada-Dictionary-Web-Scraper" target="_blank" rel="noopener">Kannada dictionary scraper</a></h4><p class="proj-stack">Python</p></div>
+          <p class="proj-desc">Extracts Kannada dictionary data for building linguistic datasets and language resources.</p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Amazon-Webscrapping" target="_blank" rel="noopener">Amazon scraper</a></h4><p class="proj-stack">Python</p></div>
+          <p class="proj-desc">Collects and parses product data from Amazon with Python libraries.</p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Job-Scraper-main" target="_blank" rel="noopener">Job scraper</a></h4><p class="proj-stack">Python</p></div>
+          <p class="proj-desc">Gathers job postings from several sources into one filterable set.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="pgroup" data-cat="fun">
+      <h3 class="pgroup-title">Games</h3>
+      <ul class="plist">
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Classic-Chain-Reaction-board-game-in-Python" target="_blank" rel="noopener">Chain Reaction</a></h4><p class="proj-stack">Python, Tkinter</p></div>
+          <p class="proj-desc">The classic board game with turn-based multiplayer, a dynamic grid and chain explosions.</p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Snake-Game-in-Python-using-Tkinter" target="_blank" rel="noopener">Snake</a></h4><p class="proj-stack">Python, Tkinter</p></div>
+          <p class="proj-desc">Snake with pause and resume, score tracking and a game-over menu.</p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Simple-Calculator-Using-Tkinter" target="_blank" rel="noopener">Calculator</a></h4><p class="proj-stack">Python, Tkinter</p></div>
+          <p class="proj-desc">A clean desktop calculator for standard arithmetic.</p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Simple-Cricket-Game" target="_blank" rel="noopener">Cricket</a></h4><p class="proj-stack">Python</p></div>
+          <p class="proj-desc">A text-based cricket simulation played in the terminal.</p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Number-Guessing-Game" target="_blank" rel="noopener">Number guessing</a></h4><p class="proj-stack">Python</p></div>
+          <p class="proj-desc">A guessing game with hints and score tracking.</p>
+        </li>
+        <li class="proj">
+          <div><h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/TowerofHanoi" target="_blank" rel="noopener">Tower of Hanoi</a></h4><p class="proj-stack">Python</p></div>
+          <p class="proj-desc">A visual version of the puzzle that shows recursion at work.</p>
+        </li>
+      </ul>
+    </div>
+
+    <p class="more"><a class="link" href="https://github.com/YathishPoojary1998" target="_blank" rel="noopener">See all repositories on GitHub</a></p>
   </div>
 </section>
-<div class="divider"></div>
-<section id="contact">
-  <div class="section-label" style="justify-content:center">Let's connect</div>
-  <h2 style="margin-bottom:0">Have a project<br><em>in mind?</em></h2>
-    <div><a href="mailto:yathishmajur.1998@gmail.com" class="contact-email">yathishmajur.1998@gmail.com</a></div>
-  <div class="contact-links">
-    <a href="https://github.com/YathishPoojary1998" target="_blank" class="btn btn-ghost">GitHub</a>
-    <a href="https://www.linkedin.com/in/yathish-poojary-b254341a8" target="_blank" class="btn btn-ghost">LinkedIn</a>
-    <a href="tel:+918549022928" class="btn btn-ghost">Phone</a>
+
+<section class="sec" id="research">
+  <div class="wrap">
+    <h2 class="sec-title">Research and patent</h2>
+
+    <div class="sec-body">
+      <div class="patent">
+        <div>
+          <p class="patent-kicker">Patent filed</p>
+          <h3 class="patent-title">System and Method for Automated Sandhi Identification and Splitting</h3>
+          <p class="patent-desc">A system that automatically identifies and splits Sandhi using computational techniques, to improve linguistic analysis and language processing tools for Indian languages.</p>
+        </div>
+        <p class="patent-meta"><b>No. 202341057920</b>Filed 29 Aug 2023<br>Manipal Academy of Higher Education</p>
+      </div>
+
+      <div class="pubs">
+        <h3 class="pub-year">2026</h3>
+        <ul class="pub-list">
+          <li class="pub"><p class="pub-title">Kannada Spell Checker Using Natural Language Processing</p><p class="pub-venue">AI-HCSST 2026, ABV-IIITM Gwalior, March 2026</p></li>
+          <li class="pub"><p class="pub-title">Named Entity Recognition for Kannada Language using XLM-RoBERTa and IndicBERT</p><p class="pub-venue">AI-HCSST 2026, ABV-IIITM Gwalior, March 2026</p></li>
+        </ul>
+
+        <h3 class="pub-year">2025</h3>
+        <ul class="pub-list">
+          <li class="pub"><p class="pub-title"><a class="link" href="https://arxiv.org/abs/2509.19941" target="_blank" rel="noopener">CorIL: Towards Enriching Indian Language to Indian Language Parallel Corpora and Machine Translation Systems</a></p><p class="pub-venue">Soham Bhattacharjee, Yathish Poojary et al. arXiv 2509.19941</p></li>
+          <li class="pub"><p class="pub-title"><a class="link" href="https://ieeexplore.ieee.org/iel8/11018833/11018886/11019026.pdf" target="_blank" rel="noopener">Automated Categorization and Analysis of Kannada News Content using Transformers</a></p><p class="pub-venue">INCIP-2025, Manipal Institute of Technology, IEEE</p></li>
+          <li class="pub"><p class="pub-title">A Transformer-Based Approach for Effective Chunk Tagging in Kannada</p><p class="pub-venue">CSCT 2025, National Institute of Technology Sikkim, Dec 2025</p></li>
+          <li class="pub"><p class="pub-title">A Transfer Learning Approach to Kannada Sentiment Analysis using IndicBERT and XLM-RoBERTa-Base</p><p class="pub-venue">ICONFEST 2025, JIS College of Engineering, Kalyani, Dec 2025</p></li>
+          <li class="pub"><p class="pub-title">Evaluating Translation Accuracy for Kannada–Tulu and Tulu–Kannada with Google Translate</p><p class="pub-venue">SSIC 2025, Manipal University Jaipur, Dec 2025</p></li>
+          <li class="pub"><p class="pub-title">A Comprehensive Guide to Identification of Kannada Idioms</p><p class="pub-venue">SSIC 2025, Manipal University Jaipur, Dec 2025</p></li>
+          <li class="pub"><p class="pub-title">Machine Translation in Kannada–English and English–Kannada: Performance and Quality Assessment</p><p class="pub-venue">ICSISCET 2025, Madhav Institute of Technology &amp; Science, Gwalior, Nov 2025</p></li>
+          <li class="pub"><p class="pub-title">Translation Quality and Performance: Kannada–Tamil and Tamil–Kannada MT Models</p><p class="pub-venue">ICCIS 2025, BITS Pilani K.K. Birla Goa Campus, Sept 2025</p></li>
+          <li class="pub"><p class="pub-title">Evaluating Machine Translation Models: Kannada–Hindi and Hindi–Kannada Language Pair</p><p class="pub-venue">ICASET-2025, IFERP Academy, Chennai, March 2025</p></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
-<footer>
-  <div class="footer-text">&copy; 2026 Yathish Poojary. Built with care.</div>
-  <div class="footer-text">Udupi, Karnataka, India</div>
+
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="contact-title">Have a project in mind?</h2>
+    <a class="contact-mail" href="mailto:yathishmajur.1998@gmail.com">yathishmajur.1998@gmail.com</a>
+    <ul class="contact-rest">
+      <li><a href="https://github.com/YathishPoojary1998" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/yathish-poojary-b254341a8" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="tel:+918549022928">+91 85490 22928</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>&copy; 2026 Yathish Poojary</span>
+    <span>Udupi, Karnataka, India</span>
+  </div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-function toggleMenu(){
-  document.getElementById('hamburger').classList.toggle('open');
-  document.getElementById('mobileMenu').classList.toggle('open');
-}
-function closeMenu(){
-  document.getElementById('hamburger').classList.remove('open');
-  document.getElementById('mobileMenu').classList.remove('open');
-}
-var nav=document.getElementById('navbar');
-window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>50)});
-var obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('visible')})},{threshold:0.08});
-document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
-var cursor=document.getElementById('cursor');
-var ring=document.getElementById('cursorRing');
-var cursorLabel=document.getElementById('cursor-label');
-var mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',function(e){
-  mx=e.clientX;my=e.clientY;
-  cursor.style.left=mx+'px';cursor.style.top=my+'px';
-  cursorLabel.style.left=mx+'px';cursorLabel.style.top=my+'px';
-});
-function animRing(){
-  rx+=(mx-rx)*0.14;ry+=(my-ry)*0.14;
-  ring.style.left=rx+'px';ring.style.top=ry+'px';
-  requestAnimationFrame(animRing);
-}
-animRing();
-document.querySelectorAll('.btn-cta').forEach(function(btn){
-  var label = btn.getAttribute('data-label') || '';
-  btn.addEventListener('mouseenter',function(){
-    document.body.classList.add('cursor-cta');
-    cursorLabel.innerHTML=label;
-  });
-  btn.addEventListener('mouseleave',function(){
-    document.body.classList.remove('cursor-cta');
-    cursorLabel.innerHTML='';
-    btn.style.transform='';
-  });
-  btn.addEventListener('mousemove',function(e){
-    var r=btn.getBoundingClientRect();
-    var cx=r.left+r.width/2, cy=r.top+r.height/2;
-    var dx=(e.clientX-cx)*0.22, dy=(e.clientY-cy)*0.22;
-    btn.style.transform='translate('+dx+'px,'+dy+'px)';
-  });
-  btn.addEventListener('click',function(e){
-    var r=btn.getBoundingClientRect();
-    var size=Math.max(r.width,r.height)*2;
-    var x=e.clientX-r.left-size/2;
-    var y=e.clientY-r.top-size/2;
-    var ripple=document.createElement('span');
-    ripple.className='btn-ripple';
-    ripple.style.cssText='width:'+size+'px;height:'+size+'px;left:'+x+'px;top:'+y+'px';
-    btn.appendChild(ripple);
-    setTimeout(function(){ripple.remove()},700);
-  });
-});
-var profileWrap=document.getElementById('profileWrap');
-if(profileWrap){
-  profileWrap.addEventListener('mouseenter',function(){
-    cursor.style.width='20px';cursor.style.height='20px';
-  });
-  profileWrap.addEventListener('mouseleave',function(){
-    cursor.style.width='10px';cursor.style.height='10px';
-  });
-}
-document.querySelectorAll('a:not(.btn-cta),button:not(.btn-cta)').forEach(function(el){
-  if(el.closest('#profileWrap')) return;
-  el.addEventListener('mouseenter',function(){
-    if(!document.body.classList.contains('cursor-cta')&&!document.body.classList.contains('cursor-photo')){
-      cursor.style.width='20px';cursor.style.height='20px';
-    }
-  });
-  el.addEventListener('mouseleave',function(){
-    cursor.style.width='10px';cursor.style.height='10px';
-  });
-});
-var touchCursor=null;
-document.addEventListener('touchstart',function(e){
-  var t=e.touches[0];
-  if(!touchCursor){
-    touchCursor=document.createElement('div');
-    touchCursor.style.cssText='position:fixed;width:10px;height:10px;background:#00e5c3;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:10000;opacity:0;mix-blend-mode:screen;transition:opacity 0.4s';
-    var tr=document.createElement('div');
-    tr.id='touchRing';
-    tr.style.cssText='position:fixed;width:36px;height:36px;border:1px solid #00e5c3;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:9998;opacity:0;transition:opacity 0.4s';
-    document.body.appendChild(touchCursor);
-    document.body.appendChild(tr);
-  }
-  tdx=t.clientX;tdy=t.clientY;trx=t.clientX;try_=t.clientY;
-  touchCursor.style.left=tdx+'px';touchCursor.style.top=tdy+'px';
-  touchCursor.style.opacity='0.9';
-  var touchRing=document.getElementById('touchRing');
-  touchRing.style.left=tdx+'px';touchRing.style.top=tdy+'px';
-  touchRing.style.opacity='0.5';
-  clearTimeout(touchTimer);
-},{passive:true});
-var trx=0,try_=0,tdx=0,tdy=0,touchTimer;
-document.addEventListener('touchmove',function(e){
-  var t=e.touches[0];
-  tdx=t.clientX;tdy=t.clientY;
-  if(touchCursor){touchCursor.style.left=tdx+'px';touchCursor.style.top=tdy+'px'}
-},{passive:true});
-function animTouchRing(){
-  var tr=document.getElementById('touchRing');
-  if(tr){trx+=(tdx-trx)*0.14;try_+=(tdy-try_)*0.14;tr.style.left=trx+'px';tr.style.top=try_+'px'}
-  requestAnimationFrame(animTouchRing);
-}
-animTouchRing();
-
-document.addEventListener('touchend',function(){
-  touchTimer=setTimeout(function(){
-    if(touchCursor)touchCursor.style.opacity='0';
-    var tr=document.getElementById('touchRing');
-    if(tr)tr.style.opacity='0';
-  },800);
-});
-
+<script>
 (function(){
-  var startDate = new Date('2022-09-15');
-  var now = new Date();
+  /* experience shown as years.months (4.3 = 4 years 3 months), counted from September 2022 */
+  var start=new Date(2022,8,15), now=new Date();
+  var months=(now.getFullYear()-start.getFullYear())*12+(now.getMonth()-start.getMonth());
+  var el=document.getElementById('exp-years');
+  if(el&&months>0) el.textContent=Math.floor(months/12)+'.'+(months%12);
 
-  var totalMonths = (now.getFullYear() - startDate.getFullYear()) * 12 
-                  + (now.getMonth() - startDate.getMonth());
-
-  var years = Math.floor(totalMonths / 12);
-  var months = totalMonths % 12;
-
-  // Stats counter: shows "3<span>.7+</span>"
-  var statEl = document.getElementById('exp-years-stat');
-  if(statEl){
-    statEl.innerHTML = years + '<span>.' + months + '+</span>';
+  /* sandhi demo: textbook examples of joined words and their parts */
+  var words=[
+    {w:'ದೇವಾಲಯ',a:'ದೇವ',b:'ಆಲಯ',en:'temple',rule:'Savarna deergha sandhi'},
+    {w:'ಮಹೋತ್ಸವ',a:'ಮಹಾ',b:'ಉತ್ಸವ',en:'grand festival',rule:'Guna sandhi'},
+    {w:'ಮಳೆಗಾಲ',a:'ಮಳೆ',b:'ಕಾಲ',en:'rainy season',rule:'Adesha sandhi'},
+    {w:'ಊರನ್ನು',a:'ಊರು',b:'ಅನ್ನು',en:'the town (object)',rule:'Lopa sandhi'},
+    {w:'ಮನೆಯನ್ನು',a:'ಮನೆ',b:'ಅನ್ನು',en:'the house (object)',rule:'Agama sandhi'}
+  ];
+  var box=document.getElementById('sandhi'), joined=document.getElementById('sJoined'),
+      pa=document.getElementById('sA'), pb=document.getElementById('sB'),
+      gloss=document.getElementById('sGloss'), list=document.getElementById('sWords'), timer;
+  function show(i){
+    var d=words[i];
+    clearTimeout(timer);
+    box.classList.remove('is-split');
+    joined.textContent=d.w; pa.textContent=d.a; pb.textContent=d.b;
+    joined.setAttribute('aria-label',d.w+' = '+d.a+' + '+d.b);
+    gloss.innerHTML='<span lang="kn">'+d.w+'</span>, “'+d.en+'”, splits into <span lang="kn">'+d.a+'</span> and <span lang="kn">'+d.b+'</span>. <b>'+d.rule+'</b>';
+    Array.prototype.forEach.call(list.children,function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});
+    timer=setTimeout(function(){box.classList.add('is-split')},850);
   }
+  words.forEach(function(d,i){
+    var b=document.createElement('button');
+    b.type='button'; b.className='chip'; b.textContent=d.w;
+    b.addEventListener('click',function(){show(i)});
+    list.appendChild(b);
+  });
+  show(0);
 
-  // Hero description inline text: shows "3.7+"
-  var descEl = document.getElementById('exp-years-desc');
-  if(descEl){
-    descEl.textContent = years + '.' + months + '+';
-  }
+  /* project filter */
+  var filters=document.getElementById('filters'), groups=document.querySelectorAll('.pgroup');
+  filters.addEventListener('click',function(e){
+    var btn=e.target.closest('.filter'); if(!btn) return;
+    var f=btn.getAttribute('data-filter');
+    Array.prototype.forEach.call(filters.children,function(b){b.setAttribute('aria-pressed',b===btn?'true':'false')});
+    Array.prototype.forEach.call(groups,function(g){g.hidden=!(f==='all'||g.getAttribute('data-cat')===f)});
+  });
 })();
 </script>
 </body>
