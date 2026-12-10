@@ -50,8 +50,9 @@ a{color:inherit}
 .hero-intro{font-size:22px;line-height:1.45;max-width:30em}
 .hero-role{margin-top:20px;color:rgba(255,255,255,.72);max-width:34em}
 .hero-person{display:flex;gap:20px;align-items:center;margin-top:32px}
-.hero-photo{width:128px;height:128px;border-radius:14px;object-fit:cover;flex-shrink:0;border:2px solid var(--marigold)}
-.hero-facts{list-style:none;display:grid;grid-template-columns:repeat(2,auto);gap:2px 24px;font-size:16px;white-space:nowrap;color:rgba(255,255,255,.78)}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.hero-photo{width:clamp(104px,24vw,330px);height:auto;aspect-ratio:3/4;border-radius:clamp(10px,1.4vw,20px);object-fit:cover;flex-shrink:0;border:2px solid var(--marigold)}
+.hero-facts{list-style:none;display:flex;flex-wrap:wrap;gap:4px 28px;font-size:17px;white-space:nowrap;color:rgba(255,255,255,.78)}
 .hero-facts b{color:var(--white);font-weight:700}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .btn{display:inline-block;font:inherit;font-size:17px;font-weight:600;text-decoration:none;padding:11px 22px 9px;border-radius:8px;border:2px solid var(--marigold);cursor:pointer;transition:background .15s,color .15s}
@@ -194,7 +195,6 @@ a{color:inherit}
   .sec{padding:64px 0}
   .sec-body{margin-top:36px}
   .nav-links{gap:20px}
-  .hero-facts{white-space:normal;grid-template-columns:1fr}
   .sandhi{padding:22px 20px 20px}
   .sandhi-stage{height:132px}
   .gain{grid-template-columns:1fr auto;gap:6px 12px}
@@ -235,8 +235,13 @@ a{color:inherit}
 
 <section class="hero" id="top">
   <div class="wrap">
-    <h1 class="hero-name">Yathish Poojary</h1>
-    <p class="hero-kn" lang="kn" aria-hidden="true">ಯತೀಶ್ ಪೂಜಾರಿ</p>
+    <div class="hero-top">
+      <div>
+        <h1 class="hero-name">Yathish Poojary</h1>
+        <p class="hero-kn" lang="kn" aria-hidden="true">ಯತೀಶ್ ಪೂಜಾರಿ</p>
+      </div>
+      <img class="hero-photo" src="./img/profile.png" alt="Portrait of Yathish Poojary" width="810" height="1080">
+    </div>
 
     <div class="hero-grid">
       <div>
@@ -244,7 +249,6 @@ a{color:inherit}
         <p class="hero-role">AI/ML Software Engineer II at ADVT Group in Bengaluru. Before that, nearly four years at Manipal Institute of Technology on language technology backed by MeitY.</p>
 
         <div class="hero-person">
-          <img class="hero-photo" src="./img/profile.png" alt="Portrait of Yathish Poojary" width="128" height="128">
           <ul class="hero-facts">
             <li><b id="exp-years">4.3</b> years of experience</li>
             <li><b>11</b> publications</li>
