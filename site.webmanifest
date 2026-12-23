@@ -1,0 +1,21 @@
+{
+  "name": "Yathish Poojary — Portfolio",
+  "short_name": "Yathish",
+  "description": "AI/ML Engineer for Indian languages: machine translation, Kannada NLP, LLM agents, research and patent.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#171842",
+  "theme_color": "#171842",
+  "icons": [
+    {
+      "src": "./img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
