@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./styles.css?v=8">
 
 <script type="application/ld+json">
 {
@@ -89,8 +89,14 @@
         </ul>
       </nav>
       <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Toggle theme">
-        <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        <svg id="iconMoon" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <mask id="moonCut">
+              <rect x="0" y="0" width="24" height="24" fill="#fff"/>
+              <circle cx="16.5" cy="8.2" r="6.8" fill="#000"/>
+            </mask>
+          </defs>
+          <circle cx="12.4" cy="12" r="8.6" fill="currentColor" mask="url(#moonCut)"/>
         </svg>
         <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
           <circle cx="12" cy="12" r="4"/>
@@ -130,14 +136,10 @@
         </ul>
 
         <div class="actions">
-          <a class="btn btn-fill" href="mailto:yathishmajur.1998@gmail.com">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <a class="btn btn-line" href="mailto:yathishmajur.1998@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             Email me
           </a>
-          <button class="btn btn-line" type="button" data-copy="yathishmajur.1998@gmail.com" data-copy-msg="Email copied!">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            Copy email
-          </button>
           <a class="btn btn-line" href="https://github.com/YathishPoojary1998" target="_blank" rel="noopener">GitHub</a>
           <a class="btn btn-line" href="https://www.linkedin.com/in/yathish-poojary-b254341a8" target="_blank" rel="noopener">LinkedIn</a>
         </div>
@@ -342,63 +344,93 @@
     <div class="skills-layout">
       <div class="skill-grid">
         <div class="skill-card">
-          <h3>AI agents &amp; LLMs</h3>
+          <div class="skill-head">
+            <span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>
+            <h3>AI agents &amp; LLMs</h3>
+            <span class="skill-num" aria-hidden="true">01</span>
+          </div>
           <ul class="skill-pills">
             <li>LLM agents</li><li>pydantic-ai</li><li>Claude</li><li>Azure AI Foundry</li><li>Model fine-tuning</li><li>Retrieval &amp; grounding</li><li>Adversarial testing</li>
           </ul>
         </div>
         <div class="skill-card">
-          <h3>NLP &amp; ML models</h3>
+          <div class="skill-head">
+            <span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span>
+            <h3>NLP &amp; ML models</h3>
+            <span class="skill-num" aria-hidden="true">02</span>
+          </div>
           <ul class="skill-pills">
             <li>mT5</li><li>IndicBERT</li><li>IndicTrans</li><li>XLM-RoBERTa</li><li>NLLB</li><li>Bhashaverse</li>
           </ul>
         </div>
         <div class="skill-card">
-          <h3>Deep learning</h3>
+          <div class="skill-head">
+            <span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>
+            <h3>Deep learning</h3>
+            <span class="skill-num" aria-hidden="true">03</span>
+          </div>
           <ul class="skill-pills">
             <li>PyTorch</li><li>Fairseq</li><li>HuggingFace Transformers</li><li>GPU training</li>
           </ul>
         </div>
         <div class="skill-card">
-          <h3>Languages &amp; data</h3>
+          <div class="skill-head">
+            <span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
+            <h3>Languages &amp; data</h3>
+            <span class="skill-num" aria-hidden="true">04</span>
+          </div>
           <ul class="skill-pills">
             <li>Python</li><li>TypeScript</li><li>Pandas</li><li>HTML</li><li>PostgreSQL</li><li>Redis</li>
           </ul>
         </div>
         <div class="skill-card">
-          <h3>Full-stack &amp; APIs</h3>
+          <div class="skill-head">
+            <span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+            <h3>Full-stack &amp; APIs</h3>
+            <span class="skill-num" aria-hidden="true">05</span>
+          </div>
           <ul class="skill-pills">
             <li>FastAPI</li><li>Flask</li><li>React &amp; TSX</li><li>RESTful APIs</li><li>OAuth2 &amp; OIDC</li><li>GPU cloud</li><li>Ubuntu</li>
           </ul>
         </div>
         <div class="skill-card">
-          <h3>Evaluation &amp; tooling</h3>
+          <div class="skill-head">
+            <span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg></span>
+            <h3>Evaluation &amp; tooling</h3>
+            <span class="skill-num" aria-hidden="true">06</span>
+          </div>
           <ul class="skill-pills">
             <li>BLEU</li><li>ChrF</li><li>TER</li><li>COMET</li><li>WandB</li><li>Matplotlib</li><li>LaTeX</li>
           </ul>
         </div>
       </div>
 
-      <aside class="edu-panel" id="education">
-        <h3>Education</h3>
-        <ul class="edu">
-          <li>
-            <b>Master of Computer Application</b>
-            <span>NMAMIT, Nitte · 2019 to 2022</span>
-          </li>
-          <li>
-            <b>B.Sc. Mathematics and Statistics</b>
-            <span>Poorna Prajna College, Udupi · 2016 to 2019</span>
-          </li>
-        </ul>
-
-        <div class="lang-box">
-          <h4>Languages I work in</h4>
-          <ul class="skill-pills">
-            <li>Kannada</li><li>Hindi</li><li>Tamil</li><li>Tulu</li><li>English</li>
+      <div class="edu-band" id="education">
+        <div class="edu-col">
+          <h3 class="edu-title">Education</h3>
+          <ul class="edu">
+            <li>
+              <b>Master of Computer Application</b>
+              <span>NMAMIT, Nitte · 2019 – 2022</span>
+            </li>
+            <li>
+              <b>B.Sc. Mathematics and Statistics</b>
+              <span>Poorna Prajna College, Udupi · 2016 – 2019</span>
+            </li>
           </ul>
         </div>
-      </aside>
+
+        <div class="edu-col edu-langs">
+          <h3 class="edu-title">Languages I work in</h3>
+          <ul class="lang-chips">
+            <li><span class="lang-native" lang="kn">ಕನ್ನಡ</span><span>Kannada</span></li>
+            <li><span class="lang-native" lang="hi">हिन्दी</span><span>Hindi</span></li>
+            <li><span class="lang-native" lang="ta">தமிழ்</span><span>Tamil</span></li>
+            <li><span class="lang-native" lang="kn">ತುಳು</span><span>Tulu</span></li>
+            <li><span class="lang-native">En</span><span>English</span></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -433,64 +465,59 @@
     <div class="pgroup" data-cat="ai">
       <h3 class="pgroup-title">Artificial intelligence <span class="pgroup-note">ADVT Group, Bengaluru · non-public</span></h3>
       <ul class="plist">
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name">AI Screen Builder</h4>
-              <span class="proj-badge badge-private">Private</span>
-            </div>
-            <p class="proj-desc">Agent-based system that generates ERP screens with LLMs. Screens are published as data and served live, never redeployed as code. Built on a five-layer architecture, with fine-tuning explored in Azure AI Foundry for more consistent output.</p>
+        <li class="proj game-card is-private">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>
+            <h4 class="proj-name">AI Screen Builder</h4>
+            <span class="proj-badge badge-private">Private</span>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python, pydantic-ai, PostgreSQL, Redis, Azure AI Foundry</p>
-          </div>
-        </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name">BV-Agent, variance analysis</h4>
-              <span class="proj-badge badge-private">Private</span>
-            </div>
-            <p class="proj-desc">Agent that computes and explains variances from ERP data. A deterministic Python pipeline does the calculation, and a router chooses between template text and a single LLM call for the explanation. Tested with unit, adversarial and historical benchmark suites.</p>
-          </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python, LLM, retrieval</p>
+          <p class="proj-desc">Agent-based system that generates ERP screens with LLMs. Screens are published as data and served live, never redeployed as code. Built on a five-layer architecture, with fine-tuning explored in Azure AI Foundry for more consistent output.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python · pydantic-ai · PostgreSQL · Redis · Azure AI Foundry</span>
           </div>
         </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name">Journal Preparation Assistant</h4>
-              <span class="proj-badge badge-private">Private</span>
-            </div>
-            <p class="proj-desc">Agent that helps prepare period-end journals in the ERP. I maintain its technical specification and requirements document.</p>
+        <li class="proj game-card is-private">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-6"/></svg></span>
+            <h4 class="proj-name">BV-Agent, variance analysis</h4>
+            <span class="proj-badge badge-private">Private</span>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python, LLM agents</p>
-          </div>
-        </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name">Missing GRN Chaser</h4>
-              <span class="proj-badge badge-private">Private</span>
-            </div>
-            <p class="proj-desc">Agent for following up on missing goods received notes in the ERP. I wrote its requirements document.</p>
-          </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python, LLM agents</p>
+          <p class="proj-desc">Agent that computes and explains variances from ERP data. A deterministic Python pipeline does the calculation, and a router chooses between template text and a single LLM call for the explanation. Tested with unit, adversarial and historical benchmark suites.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python · LLM · retrieval</span>
           </div>
         </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name">ERP chat assistant</h4>
-              <span class="proj-badge badge-private">Private</span>
-            </div>
-            <p class="proj-desc">Chatbot for the ERP's AI platform. I own the chat harness work for its release.</p>
+        <li class="proj game-card is-private">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M9 7h6M9 11h4"/></svg></span>
+            <h4 class="proj-name">Journal Preparation Assistant</h4>
+            <span class="proj-badge badge-private">Private</span>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python, FastAPI, React</p>
+          <p class="proj-desc">Agent that helps prepare period-end journals in the ERP. I maintain its technical specification and requirements document.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python · LLM agents</span>
+          </div>
+        </li>
+        <li class="proj game-card is-private">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
+            <h4 class="proj-name">Missing GRN Chaser</h4>
+            <span class="proj-badge badge-private">Private</span>
+          </div>
+          <p class="proj-desc">Agent for following up on missing goods received notes in the ERP. I wrote its requirements document.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python · LLM agents</span>
+          </div>
+        </li>
+        <li class="proj game-card is-private">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h8M8 13h5"/></svg></span>
+            <h4 class="proj-name">ERP chat assistant</h4>
+            <span class="proj-badge badge-private">Private</span>
+          </div>
+          <p class="proj-desc">Chatbot for the ERP's AI platform. I own the chat harness work for its release.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python · FastAPI · React</span>
           </div>
         </li>
       </ul>
@@ -499,66 +526,61 @@
     <div class="pgroup" data-cat="mt">
       <h3 class="pgroup-title">Machine translation</h3>
       <ul class="plist">
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Neural-Machine-Translation-Hindi" target="_blank" rel="noopener">Neural machine translation, Hindi</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/Neural-Machine-Translation-Hindi" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">Deep learning model for translation between Hindi and Kannada in both directions, built for accurate, context-aware output.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Neural-Machine-Translation-Hindi" target="_blank" rel="noopener">Neural machine translation, Hindi</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/Neural-Machine-Translation-Hindi" target="_blank" rel="noopener" aria-label="Open Neural machine translation, Hindi on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python, Jupyter Notebook</p>
+          <p class="proj-desc">Deep learning model for translation between Hindi and Kannada in both directions, built for accurate, context-aware output.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python · Jupyter Notebook</span>
             <p class="proj-result"><span>Kn→Hi BLEU 22.76</span><span>Hi→Kn COMET 0.8472</span></p>
           </div>
         </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Neural-Machine-Translation-Tamil" target="_blank" rel="noopener">Neural machine translation, Tamil</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/Neural-Machine-Translation-Tamil" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">Tamil translation model on the IndicTrans training pipeline, with BPE tokenization, inference scripts and a Flask interface.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Neural-Machine-Translation-Tamil" target="_blank" rel="noopener">Neural machine translation, Tamil</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/Neural-Machine-Translation-Tamil" target="_blank" rel="noopener" aria-label="Open Neural machine translation, Tamil on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python, Jupyter Notebook, Shell</p>
+          <p class="proj-desc">Tamil translation model on the IndicTrans training pipeline, with BPE tokenization, inference scripts and a Flask interface.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python · Jupyter Notebook · Shell</span>
             <p class="proj-result"><span>Kn→Ta COMET 0.8353</span><span>Ta→Kn BLEU 11.4</span></p>
           </div>
         </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Language-Translation-Extensions" target="_blank" rel="noopener">Language translation extensions</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/Language-Translation-Extensions" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">Browser and application extensions that bring real-time translation of Indian language content to other platforms.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Language-Translation-Extensions" target="_blank" rel="noopener">Language translation extensions</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/Language-Translation-Extensions" target="_blank" rel="noopener" aria-label="Open Language translation extensions on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python</p>
-          </div>
-        </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Google-Cloud-Translate-API-Script-for-Batch-Text-Translation" target="_blank" rel="noopener">Batch translation with Google Cloud Translate</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/Google-Cloud-Translate-API-Script-for-Batch-Text-Translation" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">Script for bulk translation of large datasets through the Google Cloud Translate API, for NLP workflows.</p>
-          </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python</p>
+          <p class="proj-desc">Browser and application extensions that bring real-time translation of Indian language content to other platforms.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python</span>
           </div>
         </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Batch-Text-Translation-Using-Microsoft-Translator-API" target="_blank" rel="noopener">Batch translation with Microsoft Translator</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/Batch-Text-Translation-Using-Microsoft-Translator-API" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">Batch translation tool on the Microsoft Translator API, designed for large-scale jobs in multilingual research pipelines.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Google-Cloud-Translate-API-Script-for-Batch-Text-Translation" target="_blank" rel="noopener">Batch translation (Google Cloud)</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/Google-Cloud-Translate-API-Script-for-Batch-Text-Translation" target="_blank" rel="noopener" aria-label="Open Batch translation with Google Cloud Translate on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python</p>
+          <p class="proj-desc">Script for bulk translation of large datasets through the Google Cloud Translate API, for NLP workflows.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python</span>
+          </div>
+        </li>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Batch-Text-Translation-Using-Microsoft-Translator-API" target="_blank" rel="noopener">Batch translation (Microsoft API)</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/Batch-Text-Translation-Using-Microsoft-Translator-API" target="_blank" rel="noopener" aria-label="Open Batch translation with Microsoft Translator on GitHub">↗</a>
+          </div>
+          <p class="proj-desc">Batch translation tool on the Microsoft Translator API, designed for large-scale jobs in multilingual research pipelines.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python</span>
           </div>
         </li>
       </ul>
@@ -567,120 +589,111 @@
     <div class="pgroup" data-cat="nlp">
       <h3 class="pgroup-title">NLP tools</h3>
       <ul class="plist">
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/BERT-POSTAGGER" target="_blank" rel="noopener">BERT POS tagger</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/BERT-POSTAGGER" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">Part-of-speech tagger that predicts the grammatical category of each word in a sentence from pre-trained BERT representations.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.41 0l8.59-8.59a1 1 0 0 0 0-1.41z"/><circle cx="7" cy="7" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/BERT-POSTAGGER" target="_blank" rel="noopener">BERT POS tagger</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/BERT-POSTAGGER" target="_blank" rel="noopener" aria-label="Open BERT POS tagger on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python, Jupyter Notebook</p>
+          <p class="proj-desc">Part-of-speech tagger that predicts the grammatical category of each word in a sentence from pre-trained BERT representations.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python · Jupyter Notebook</span>
             <p class="proj-result"><span>Accuracy 94.68%</span></p>
           </div>
         </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Kannada-Chunk-Tagging-using-XLM-RoBERTa" target="_blank" rel="noopener">Kannada chunk tagging</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/Kannada-Chunk-Tagging-using-XLM-RoBERTa" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">Identifies syntactic phrase boundaries such as noun and verb phrases in Kannada text. Published at CSCT 2025, NIT Sikkim.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Kannada-Chunk-Tagging-using-XLM-RoBERTa" target="_blank" rel="noopener">Kannada chunk tagging</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/Kannada-Chunk-Tagging-using-XLM-RoBERTa" target="_blank" rel="noopener" aria-label="Open Kannada chunk tagging on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python, XLM-RoBERTa</p>
+          <p class="proj-desc">Identifies syntactic phrase boundaries such as noun and verb phrases in Kannada text. Published at CSCT 2025, NIT Sikkim.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python · XLM-RoBERTa</span>
             <p class="proj-result"><span>Accuracy 95.66%</span></p>
           </div>
         </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Kannada-Sandhi-Splitter-Web" target="_blank" rel="noopener">Kannada Sandhi splitter</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/Kannada-Sandhi-Splitter-Web" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">Web tool that splits compound Sandhi words in Kannada into their original components using linguistic rules. Supports the granted patent.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Kannada-Sandhi-Splitter-Web" target="_blank" rel="noopener">Kannada Sandhi splitter</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/Kannada-Sandhi-Splitter-Web" target="_blank" rel="noopener" aria-label="Open Kannada Sandhi splitter on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python</p>
+          <p class="proj-desc">Web tool that splits compound Sandhi words in Kannada into their original components using linguistic rules. Supports the granted patent.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python</span>
             <p class="proj-result"><span>Accuracy 100%</span><span>Patent 202341057920</span></p>
           </div>
         </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/NLP-Based-Kannada-Spell-Check" target="_blank" rel="noopener">Kannada spell checker</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/NLP-Based-Kannada-Spell-Check" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">Finds and corrects spelling errors in Kannada text. Published at AI-HCSST 2026, ABV-IIITM Gwalior.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.4 2.4 4.6-5.2"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/NLP-Based-Kannada-Spell-Check" target="_blank" rel="noopener">Kannada spell checker</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/NLP-Based-Kannada-Spell-Check" target="_blank" rel="noopener" aria-label="Open Kannada spell checker on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python, NLP</p>
+          <p class="proj-desc">Finds and corrects spelling errors in Kannada text. Published at AI-HCSST 2026, ABV-IIITM Gwalior.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python · NLP</span>
             <p class="proj-result"><span>Accuracy 100%</span></p>
           </div>
         </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Morph-Tool" target="_blank" rel="noopener">Morph tool</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/Morph-Tool" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">Morphological analyzer that identifies roots, prefixes, suffixes and grammatical features of words across several Indian languages.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Morph-Tool" target="_blank" rel="noopener">Morph tool</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/Morph-Tool" target="_blank" rel="noopener" aria-label="Open Morph tool on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python</p>
+          <p class="proj-desc">Morphological analyzer that identifies roots, prefixes, suffixes and grammatical features of words across several Indian languages.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python</span>
             <p class="proj-result"><span>Accuracy 92.54%</span></p>
           </div>
         </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Shallow-Parser" target="_blank" rel="noopener">Shallow parser</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/Shallow-Parser" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">Chunks sentences and identifies their syntactic structure, as a preprocessing step for Indian language NLP pipelines.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M8 12h12M12 18h8"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Shallow-Parser" target="_blank" rel="noopener">Shallow parser</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/Shallow-Parser" target="_blank" rel="noopener" aria-label="Open Shallow parser on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python</p>
+          <p class="proj-desc">Chunks sentences and identifies their syntactic structure, as a preprocessing step for Indian language NLP pipelines.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python</span>
             <p class="proj-result"><span>Accuracy 92.66%</span></p>
           </div>
         </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Politeness-Classification-using-DistilBERT" target="_blank" rel="noopener">Politeness classification with DistilBERT</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/Politeness-Classification-using-DistilBERT" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">DistilBERT fine-tuned for ten levels of politeness on an annotated corpus of 1.39 million samples, for conversational AI, customer support and moderation.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.4 2 3.5 2 3.5-2 3.5-2M9 9.5h.01M15 9.5h.01"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Politeness-Classification-using-DistilBERT" target="_blank" rel="noopener">Politeness classification</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/Politeness-Classification-using-DistilBERT" target="_blank" rel="noopener" aria-label="Open Politeness classification with DistilBERT on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python, HuggingFace</p>
+          <p class="proj-desc">DistilBERT fine-tuned for ten levels of politeness on an annotated corpus of 1.39 million samples, for conversational AI, customer support and moderation.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python · HuggingFace</span>
             <p class="proj-result"><span>Accuracy 87.7%</span><span>1.39M samples</span></p>
           </div>
         </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Kannada-News-Headline-Generation-using-mT5" target="_blank" rel="noopener">Kannada news headline generation with mT5</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/Kannada-News-Headline-Generation-using-mT5" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">Abstractive headlines for Kannada news articles from a fine-tuned mT5-large, trained on 132K IndicNLG-style samples with beam search decoding.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9c0-1.1.9-2 2-2h2"/><path d="M10 6h8M10 10h8M10 14h5"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Kannada-News-Headline-Generation-using-mT5" target="_blank" rel="noopener">Kannada headline generation</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/Kannada-News-Headline-Generation-using-mT5" target="_blank" rel="noopener" aria-label="Open Kannada news headline generation with mT5 on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python, mT5, Seq2Seq</p>
+          <p class="proj-desc">Abstractive headlines for Kannada news articles from a fine-tuned mT5-large, trained on 132K IndicNLG-style samples with beam search decoding.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python · mT5 · Seq2Seq</span>
             <p class="proj-result"><span>BLEU 63.0</span><span>132K samples</span></p>
           </div>
         </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Kannada-Sentiment-Analysis-using-IndicBERT-and-XLM-RoBERTa" target="_blank" rel="noopener">Kannada sentiment analysis</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/Kannada-Sentiment-Analysis-using-IndicBERT-and-XLM-RoBERTa" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">Transfer learning comparison of IndicBERT and XLM-RoBERTa-base for multi-class sentiment in Kannada. Published at ICONFEST 2025.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Kannada-Sentiment-Analysis-using-IndicBERT-and-XLM-RoBERTa" target="_blank" rel="noopener">Kannada sentiment analysis</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/Kannada-Sentiment-Analysis-using-IndicBERT-and-XLM-RoBERTa" target="_blank" rel="noopener" aria-label="Open Kannada sentiment analysis on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python, Transformers</p>
+          <p class="proj-desc">Transfer learning comparison of IndicBERT and XLM-RoBERTa-base for multi-class sentiment in Kannada. Published at ICONFEST 2025.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python · Transformers</span>
             <p class="proj-result"><span>71.9% XLM-RoBERTa</span></p>
           </div>
         </li>
@@ -690,29 +703,27 @@
     <div class="pgroup" data-cat="enc">
       <h3 class="pgroup-title">Encoding and conversion</h3>
       <ul class="plist">
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Shreelipi-to-Unicode-Kannada-Converter" target="_blank" rel="noopener">Shreelipi to Unicode Kannada converter</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/Shreelipi-to-Unicode-Kannada-Converter" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">Converts Kannada text from the legacy Shreelipi font encoding to Unicode, so it can be used in modern NLP pipelines.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Shreelipi-to-Unicode-Kannada-Converter" target="_blank" rel="noopener">Shreelipi to Unicode converter</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/Shreelipi-to-Unicode-Kannada-Converter" target="_blank" rel="noopener" aria-label="Open Shreelipi to Unicode Kannada converter on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python</p>
+          <p class="proj-desc">Converts Kannada text from the legacy Shreelipi font encoding to Unicode, so it can be used in modern NLP pipelines.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python</span>
             <p class="proj-result"><span>Accuracy 100%</span></p>
           </div>
         </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Unicode-Kannada-to-Shreelipi-Convertor" target="_blank" rel="noopener">Unicode Kannada to Shreelipi converter</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/Unicode-Kannada-to-Shreelipi-Convertor" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">The reverse conversion, for legacy document workflows and archival systems that still depend on Shreelipi.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Unicode-Kannada-to-Shreelipi-Convertor" target="_blank" rel="noopener">Unicode to Shreelipi converter</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/Unicode-Kannada-to-Shreelipi-Convertor" target="_blank" rel="noopener" aria-label="Open Unicode Kannada to Shreelipi converter on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python</p>
+          <p class="proj-desc">The reverse conversion, for legacy document workflows and archival systems that still depend on Shreelipi.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python</span>
             <p class="proj-result"><span>Accuracy 100%</span></p>
           </div>
         </li>
@@ -722,131 +733,109 @@
     <div class="pgroup" data-cat="api">
       <h3 class="pgroup-title">APIs and scraping</h3>
       <ul class="plist">
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Api_for_MITCSE_apps" target="_blank" rel="noopener">API for MIT CSE apps</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/Api_for_MITCSE_apps" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">Backend REST API for the MIT CSE department, with endpoints that power NLP and language processing tools across research projects.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Api_for_MITCSE_apps" target="_blank" rel="noopener">API for MIT CSE apps</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/Api_for_MITCSE_apps" target="_blank" rel="noopener" aria-label="Open API for MIT CSE apps on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python, Flask</p>
-          </div>
-        </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Kannada-Dictionary-Web-Scraper" target="_blank" rel="noopener">Kannada dictionary scraper</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/Kannada-Dictionary-Web-Scraper" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">Extracts Kannada dictionary data for building linguistic datasets and language resources.</p>
-          </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python</p>
+          <p class="proj-desc">Backend REST API for the MIT CSE department, with endpoints that power NLP and language processing tools across research projects.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python · Flask</span>
           </div>
         </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Amazon-Webscrapping" target="_blank" rel="noopener">Amazon scraper</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/Amazon-Webscrapping" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">Collects and parses product data from Amazon with Python libraries.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Kannada-Dictionary-Web-Scraper" target="_blank" rel="noopener">Kannada dictionary scraper</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/Kannada-Dictionary-Web-Scraper" target="_blank" rel="noopener" aria-label="Open Kannada dictionary scraper on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python</p>
+          <p class="proj-desc">Extracts Kannada dictionary data for building linguistic datasets and language resources.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python</span>
           </div>
         </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Job-Scraper-main" target="_blank" rel="noopener">Job scraper</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/Job-Scraper-main" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">Gathers job postings from several sources into one filterable set.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Amazon-Webscrapping" target="_blank" rel="noopener">Amazon scraper</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/Amazon-Webscrapping" target="_blank" rel="noopener" aria-label="Open Amazon scraper on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python</p>
+          <p class="proj-desc">Collects and parses product data from Amazon with Python libraries.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python</span>
+          </div>
+        </li>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Job-Scraper-main" target="_blank" rel="noopener">Job scraper</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/Job-Scraper-main" target="_blank" rel="noopener" aria-label="Open Job scraper on GitHub">↗</a>
+          </div>
+          <p class="proj-desc">Gathers job postings from several sources into one filterable set.</p>
+          <div class="proj-tags">
+            <span class="game-tag">Python</span>
           </div>
         </li>
       </ul>
     </div>
 
     <div class="pgroup" data-cat="fun">
-      <h3 class="pgroup-title">Games</h3>
+      <h3 class="pgroup-title">Games <span class="pgroup-note">Weekend Python builds</span></h3>
       <ul class="plist">
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Classic-Chain-Reaction-board-game-in-Python" target="_blank" rel="noopener">Chain Reaction</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/Classic-Chain-Reaction-board-game-in-Python" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">The classic board game with turn-based multiplayer, a dynamic grid and chain explosions.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="4.5" r="1.5"/><circle cx="12" cy="19.5" r="1.5"/><circle cx="4.5" cy="12" r="1.5"/><circle cx="19.5" cy="12" r="1.5"/><path d="M12 6v3.5M12 14.5V18M6 12h3.5M14.5 12H18"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Classic-Chain-Reaction-board-game-in-Python" target="_blank" rel="noopener">Chain Reaction</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/Classic-Chain-Reaction-board-game-in-Python" target="_blank" rel="noopener" aria-label="Open Chain Reaction on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python, Tkinter</p>
-          </div>
+          <p class="proj-desc">Turn-based multiplayer board game with dynamic grid and chain explosions.</p>
+          <span class="game-tag">Python · Tkinter</span>
         </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Snake-Game-in-Python-using-Tkinter" target="_blank" rel="noopener">Snake</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/Snake-Game-in-Python-using-Tkinter" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">Snake with pause and resume, score tracking and a game-over menu.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h4a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h11"/><circle cx="19" cy="5" r="1.5" fill="currentColor" stroke="none"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Snake-Game-in-Python-using-Tkinter" target="_blank" rel="noopener">Snake</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/Snake-Game-in-Python-using-Tkinter" target="_blank" rel="noopener" aria-label="Open Snake on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python, Tkinter</p>
-          </div>
+          <p class="proj-desc">Classic Snake with pause/resume, live score tracking and game-over menu.</p>
+          <span class="game-tag">Python · Tkinter</span>
         </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Simple-Calculator-Using-Tkinter" target="_blank" rel="noopener">Calculator</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/Simple-Calculator-Using-Tkinter" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">A clean desktop calculator for standard arithmetic.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Simple-Calculator-Using-Tkinter" target="_blank" rel="noopener">Calculator</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/Simple-Calculator-Using-Tkinter" target="_blank" rel="noopener" aria-label="Open Calculator on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python, Tkinter</p>
-          </div>
+          <p class="proj-desc">Clean desktop calculator built for everyday standard arithmetic.</p>
+          <span class="game-tag">Python · Tkinter</span>
         </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Simple-Cricket-Game" target="_blank" rel="noopener">Cricket</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/Simple-Cricket-Game" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">A text-based cricket simulation played in the terminal.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M7.5 6.5c3.5 3.5 5.5 7.5 9 11M16.5 6.5c-3.5 3.5-5.5 7.5-9 11"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Simple-Cricket-Game" target="_blank" rel="noopener">Cricket</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/Simple-Cricket-Game" target="_blank" rel="noopener" aria-label="Open Cricket on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python</p>
-          </div>
+          <p class="proj-desc">Text-based cricket simulation played right in the terminal.</p>
+          <span class="game-tag">Python</span>
         </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Number-Guessing-Game" target="_blank" rel="noopener">Number guessing</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/Number-Guessing-Game" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">A guessing game with hints and score tracking.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2a2.7 2.7 0 0 1 5.2.9c0 1.8-2.6 2.3-2.6 3.9M12 17h.01"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/Number-Guessing-Game" target="_blank" rel="noopener">Number guessing</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/Number-Guessing-Game" target="_blank" rel="noopener" aria-label="Open Number guessing on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python</p>
-          </div>
+          <p class="proj-desc">Guessing game with smart hints and score tracking.</p>
+          <span class="game-tag">Python</span>
         </li>
-        <li class="proj">
-          <div>
-            <div class="proj-head">
-              <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/TowerofHanoi" target="_blank" rel="noopener">Tower of Hanoi</a></h4>
-              <a class="proj-badge badge-public" href="https://github.com/YathishPoojary1998/TowerofHanoi" target="_blank" rel="noopener">Repo ↗</a>
-            </div>
-            <p class="proj-desc">A visual version of the puzzle that shows recursion at work.</p>
+        <li class="proj game-card">
+          <div class="game-top">
+            <span class="game-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M12 5v14M9 9h6M7 13h10M5.5 17h13"/></svg></span>
+            <h4 class="proj-name"><a href="https://github.com/YathishPoojary1998/TowerofHanoi" target="_blank" rel="noopener">Tower of Hanoi</a></h4>
+            <a class="game-arrow" href="https://github.com/YathishPoojary1998/TowerofHanoi" target="_blank" rel="noopener" aria-label="Open Tower of Hanoi on GitHub">↗</a>
           </div>
-          <div class="proj-foot">
-            <p class="proj-stack">Python</p>
-          </div>
+          <p class="proj-desc">Visual puzzle demonstrating recursion step by step.</p>
+          <span class="game-tag">Python</span>
         </li>
       </ul>
     </div>
@@ -959,7 +948,6 @@
     <h2 class="contact-title">Have a project in mind?</h2>
     <a class="contact-mail" href="mailto:yathishmajur.1998@gmail.com">yathishmajur.1998@gmail.com</a>
     <div class="contact-actions">
-      <button class="btn btn-fill" type="button" data-copy="yathishmajur.1998@gmail.com" data-copy-msg="Email copied!">Copy email</button>
       <a class="btn btn-line" href="https://github.com/YathishPoojary1998" target="_blank" rel="noopener">GitHub</a>
       <a class="btn btn-line" href="https://www.linkedin.com/in/yathish-poojary-b254341a8" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn btn-line" id="phoneLink" href="#contact" aria-label="Call Yathish Poojary">
@@ -978,6 +966,6 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="./app.js" defer></script>
+<script src="./app.js?v=8" defer></script>
 </body>
 </html>

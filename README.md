@@ -15,7 +15,7 @@ No build step required — pure static HTML, CSS, and vanilla JavaScript.
   - Publication year filter (`All`, `2026`, `2025`)
   - Accurate day-aware experience duration counter
   - Scroll progress bar, `IntersectionObserver` scroll-spy, and animated gain bars
-  - One-click copy (email & patent number), clickable `Phone` link (without displaying digits), and dark/light theme toggle
+  - One-click copy for patent number, clickable `Phone` link (without displaying digits), and dark/light theme toggle
 - `img/` — Optimized portrait (`profile.jpg`), favicons (`favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`), and Open Graph card (`og-image.jpg`).
 - `site.webmanifest`, `robots.txt`, `sitemap.xml` — Web app manifest and SEO files.
 
