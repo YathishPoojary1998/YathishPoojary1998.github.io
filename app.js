@@ -212,6 +212,50 @@
     });
   });
 
+  /* ---------- smooth scroll reveal & stat count-up ---------- */
+  var revealTargets = Array.prototype.slice.call(
+    document.querySelectorAll('.job-card, .skill-explorer, .edu-band, .pgroup, .patent, .pub-year-group, .contact > .wrap')
+  );
+  if ('IntersectionObserver' in window && !prefersReducedMotion && revealTargets.length) {
+    revealTargets.forEach(function (el) {
+      el.setAttribute('data-reveal', '');
+    });
+    var revealObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -4% 0px', threshold: 0.01 }
+    );
+    revealTargets.forEach(function (el) {
+      revealObserver.observe(el);
+    });
+  }
+
+  if (!prefersReducedMotion) {
+    Array.prototype.forEach.call(document.querySelectorAll('.stat-val[data-count]'), function (el) {
+      var target = Number(el.getAttribute('data-count'));
+      if (!target || isNaN(target)) return;
+      var duration = 700;
+      var startTime = performance.now();
+      function tick(now) {
+        var progress = Math.min(1, (now - startTime) / duration);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target);
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          el.textContent = target;
+        }
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
   /* ---------- animate gain bars on scroll ---------- */
   var gainCards = Array.prototype.slice.call(document.querySelectorAll('.gain-card'));
   if ('IntersectionObserver' in window && !prefersReducedMotion && gainCards.length) {
@@ -346,10 +390,12 @@
   var skillPanel = document.getElementById('skillPanel');
   var skillGridAll = document.getElementById('skillGridAll');
   var skillViewToggle = document.getElementById('skillViewToggle');
+  var skillIcon = document.getElementById('skillIcon');
   var skillKicker = document.getElementById('skillKicker');
   var skillTitle = document.getElementById('skillTitle');
   var skillDesc = document.getElementById('skillDesc');
   var skillPills = document.getElementById('skillPills');
+  var allSkillIcons = skillGridAll ? Array.prototype.slice.call(skillGridAll.querySelectorAll('.skill-ico')) : [];
 
   var lastSkillIdx = 0;
 
@@ -367,10 +413,14 @@
   if (skillTabs.length && skillKicker && skillTitle && skillDesc && skillPills) {
     skillTabs.forEach(function (tab, idx) {
       tab.addEventListener('click', function () {
-        var d = skillDomains[Number(tab.getAttribute('data-skill'))];
+        var skillIdx = Number(tab.getAttribute('data-skill'));
+        var d = skillDomains[skillIdx];
         if (!d) return;
         lastSkillIdx = idx;
         showSkillView(false);
+        if (skillIcon && allSkillIcons[skillIdx]) {
+          skillIcon.innerHTML = allSkillIcons[skillIdx].innerHTML;
+        }
         skillKicker.textContent = d.kicker;
         skillTitle.textContent = d.title;
         skillDesc.textContent = d.desc;

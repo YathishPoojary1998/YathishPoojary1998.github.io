@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="./styles.css?v=23">
+<link rel="stylesheet" href="./styles.css?v=26">
 
 <script type="application/ld+json">
 {
@@ -114,6 +114,7 @@
 <main id="main">
 
 <section class="hero" id="top">
+  <span class="hero-wm" lang="kn" aria-hidden="true">ಅ</span>
   <div class="wrap">
     <div class="hero-top">
       <div>
@@ -133,9 +134,9 @@
 
         <ul class="hero-stats" aria-label="Highlights">
           <li class="stat"><b class="stat-val" id="exp-years">4y 3m</b><span class="stat-lbl">Experience</span></li>
-          <li class="stat"><b class="stat-val">11</b><span class="stat-lbl">Publications</span></li>
+          <li class="stat"><b class="stat-val" data-count="11">11</b><span class="stat-lbl">Publications</span></li>
           <li class="stat"><b class="stat-val">1</b><span class="stat-lbl">Patent granted</span></li>
-          <li class="stat"><b class="stat-val">28</b><span class="stat-lbl">GitHub repos</span></li>
+          <li class="stat"><b class="stat-val" data-count="28">28</b><span class="stat-lbl">GitHub repos</span></li>
         </ul>
 
         <div class="actions">
@@ -447,8 +448,9 @@
 
         <div class="skill-panel" id="skillPanel" aria-live="polite">
           <div class="skill-panel-head">
-            <span class="skill-panel-kicker" id="skillKicker">Production AI</span>
+            <span class="skill-ico" id="skillIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>
             <h3 class="skill-panel-title" id="skillTitle">AI agents &amp; LLMs</h3>
+            <span class="skill-panel-kicker" id="skillKicker">Production AI</span>
           </div>
           <p class="skill-panel-desc" id="skillDesc">Agentic ERP workflows built with pydantic-ai, deterministic engines, retrieval grounding, adversarial prompt-injection tests and Azure AI Foundry fine-tuning.</p>
           <ul class="skill-panel-pills" id="skillPills">
@@ -1172,6 +1174,6 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="./app.js?v=23" defer></script>
+<script src="./app.js?v=26" defer></script>
 </body>
 </html>
