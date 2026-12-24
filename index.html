@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yathish Poojary — AI/ML Engineer for Indian Languages</title>
-<meta name="description" content="Yathish Poojary builds machine learning systems for Indian languages: machine translation for Kannada, Hindi and Tamil, Kannada taggers and parsers, LLM agents, and production ML pipelines.">
+<title>Yathish Poojary — AI/ML Engineer · LLM Agents &amp; Indian Language NLP</title>
+<meta name="description" content="Yathish Poojary is an AI/ML Software Engineer II building production LLM agents for enterprise ERP at ADVT Group, and NLP &amp; machine translation systems for Kannada, Hindi and Tamil.">
 <meta name="theme-color" content="#171842">
 <link rel="canonical" href="https://yathishpoojary1998.github.io/">
 
 <!-- Open Graph / Social -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yathishpoojary1998.github.io/">
-<meta property="og:title" content="Yathish Poojary — AI/ML Engineer for Indian Languages">
-<meta property="og:description" content="Machine translation for Kannada, Hindi and Tamil, Kannada NLP taggers &amp; parsers, LLM agents, 11 publications, and 1 granted patent.">
+<meta property="og:title" content="Yathish Poojary — AI/ML Engineer · LLM Agents &amp; Indian Language NLP">
+<meta property="og:description" content="Production LLM agents for enterprise ERP at ADVT Group, plus Indian-language machine translation, Kannada NLP, 11 publications and 1 granted patent.">
 <meta property="og:image" content="https://yathishpoojary1998.github.io/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Yathish Poojary — AI/ML Engineer for Indian Languages">
-<meta name="twitter:description" content="Machine translation for Kannada, Hindi and Tamil, Kannada NLP taggers &amp; parsers, LLM agents, 11 publications, and 1 granted patent.">
+<meta name="twitter:title" content="Yathish Poojary — AI/ML Engineer · LLM Agents &amp; Indian Language NLP">
+<meta name="twitter:description" content="Production LLM agents for enterprise ERP at ADVT Group, plus Indian-language machine translation, Kannada NLP, 11 publications and 1 granted patent.">
 <meta name="twitter:image" content="https://yathishpoojary1998.github.io/img/og-image.jpg">
 
 <!-- Icons & manifest -->
@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="./styles.css?v=8">
+<link rel="stylesheet" href="./styles.css?v=23">
 
 <script type="application/ld+json">
 {
@@ -58,11 +58,14 @@
     "https://www.linkedin.com/in/yathish-poojary-b254341a8"
   ],
   "knowsAbout": [
+    "LLM Agents",
+    "Agentic AI",
+    "Model Context Protocol (MCP)",
     "Natural Language Processing",
     "Machine Translation",
     "Kannada NLP",
-    "LLM Agents",
     "PyTorch",
+    "FastAPI",
     "Transformers"
   ]
 }
@@ -125,8 +128,8 @@
 
     <div class="hero-grid">
       <div>
-        <p class="hero-intro">I build machine learning systems for Indian languages: translation between Kannada, Hindi and Tamil, taggers and parsers for Kannada, LLM agents, and the pipelines that run them in production.</p>
-        <p class="hero-role">Currently at ADVT Group in Bengaluru. Previously nearly four years at Manipal Institute of Technology on MeitY-supported language technology initiatives.</p>
+        <p class="hero-intro">I build reliable AI agents for enterprise workflows and transformer models for Indian-language translation and NLP.</p>
+        <p class="hero-role">Currently building ERP agents at ADVT Group. Previously at MIT Udupi on MeitY-backed translation and Kannada NLP.</p>
 
         <ul class="hero-stats" aria-label="Highlights">
           <li class="stat"><b class="stat-val" id="exp-years">4y 3m</b><span class="stat-lbl">Experience</span></li>
@@ -197,20 +200,86 @@
         </div>
         <div>
           <h3 class="job-role">AI/ML Software Engineer II</h3>
-          <ul class="job-list">
-            <li>Design, build and deploy production-grade machine learning models and systems that solve real-world problems at scale.</li>
-            <li>Work across data pipelines, model training and production infrastructure to deliver end-to-end ML solutions.</li>
-            <li>Collaborate with cross-functional teams to take ML capabilities from research and prototyping to deployment.</li>
-          </ul>
-          <ul class="stack-tags" aria-label="Technologies">
-            <li>LLM agents</li>
-            <li>pydantic-ai</li>
-            <li>Azure AI Foundry</li>
-            <li>FastAPI</li>
-            <li>React</li>
-            <li>PostgreSQL</li>
-            <li>Redis</li>
-          </ul>
+          <p class="job-summary">Building LLM agents for an enterprise ERP product: finance-operations agents that have to be right, an agent that generates UI screens, and the chat platform they run on.</p>
+
+          <div class="work">
+            <h4 class="work-title">Finance-operations agents <span class="flag">Agentic AI</span></h4>
+            <ul class="job-list">
+              <li>Building a variance-analysis agent that computes budget variances and explains them in plain language, with data pulled from the ERP over MCP.</li>
+              <li>Keeps the numbers out of the model's hands: a deterministic Python engine does the calculation, and a router chooses between template text and a single LLM call for the explanation.</li>
+              <li>Designed a three-part test strategy: unit coverage of the engine, adversarial tests for grounding and prompt injection, and golden benchmarks built from historical variances.</li>
+              <li>Wrote the requirements and technical specifications for two more agents, covering period-end journal preparation and chasing missing goods receipts.</li>
+            </ul>
+
+            <div class="flow" id="flow">
+              <div class="flow-top">
+                <span class="flow-label">How a variance answer is produced</span>
+                <span class="flow-hint">Select a stage</span>
+              </div>
+              <div class="flow-steps" role="group" aria-label="Variance agent pipeline stages">
+                <button class="flow-step" type="button" data-step="0" aria-pressed="true"><span class="flow-num">1</span>Retrieve</button>
+                <button class="flow-step" type="button" data-step="1" aria-pressed="false"><span class="flow-num">2</span>Compute</button>
+                <button class="flow-step" type="button" data-step="2" aria-pressed="false"><span class="flow-num">3</span>Route</button>
+                <button class="flow-step" type="button" data-step="3" aria-pressed="false"><span class="flow-num">4</span>Explain</button>
+                <button class="flow-step" type="button" data-step="4" aria-pressed="false"><span class="flow-num">5</span>Persist</button>
+              </div>
+              <div class="flow-panel" id="flowPanel" aria-live="polite">
+                <span class="flow-kind" id="flowKind">Data</span>
+                <p class="flow-text" id="flowText">Budget and actual figures are fetched from the ERP through its MCP endpoint, so every answer starts from system-of-record data.</p>
+              </div>
+            </div>
+
+            <ul class="stack-tags" aria-label="Technologies">
+              <li>Python</li>
+              <li>LLM agents</li>
+              <li>MCP</li>
+              <li>FastAPI</li>
+              <li>Pytest</li>
+            </ul>
+          </div>
+
+          <div class="work">
+            <h4 class="work-title">AI screen builder for ERP interfaces</h4>
+            <ul class="job-list">
+              <li>Working on an agent-based system that turns a description into a working ERP screen, using LLM agents built with pydantic-ai.</li>
+              <li>Screens are published as data and served live, so a new screen never needs a code redeploy.</li>
+              <li>Turned the design document into a structured product backlog and flagged authentication as the first spike, since it blocked the work downstream.</li>
+              <li>Explored fine-tuning in Azure AI Foundry to make generated screens more consistent, and documented the full fine-tuning lifecycle, API by API, including the cost risk of idle deployments.</li>
+            </ul>
+
+            <ol class="layers" aria-label="Five-layer architecture: presentation, API gateway, application logic, data access and external services">
+              <li class="layer"><span class="layer-num" aria-hidden="true">1</span><span class="layer-name">Presentation</span><span class="layer-note">React screens rendered from published data</span></li>
+              <li class="layer"><span class="layer-num" aria-hidden="true">2</span><span class="layer-name">API gateway</span><span class="layer-note">FastAPI entry point and authentication</span></li>
+              <li class="layer"><span class="layer-num" aria-hidden="true">3</span><span class="layer-name">Application logic</span><span class="layer-note">pydantic-ai agents that generate screens</span></li>
+              <li class="layer"><span class="layer-num" aria-hidden="true">4</span><span class="layer-name">Data access</span><span class="layer-note">PostgreSQL and Redis</span></li>
+              <li class="layer"><span class="layer-num" aria-hidden="true">5</span><span class="layer-name">External services</span><span class="layer-note">LLM models and Azure AI Foundry</span></li>
+            </ol>
+
+            <ul class="stack-tags" aria-label="Technologies">
+              <li>pydantic-ai</li>
+              <li>Azure AI Foundry</li>
+              <li>FastAPI</li>
+              <li>React</li>
+              <li>PostgreSQL</li>
+              <li>Redis</li>
+            </ul>
+          </div>
+
+          <div class="work">
+            <h4 class="work-title">AI platform and chat harness</h4>
+            <ul class="job-list">
+              <li>Own the real-time operations slice of the chat harness and gateway for the platform's chatbot release, from estimate and planning through to build.</li>
+              <li>Broke the slice into scoped tasks with dependencies, risks and need-by dates so the other slices could plan around it.</li>
+              <li>Work full-stack across Python and FastAPI services and React front ends.</li>
+            </ul>
+            <ul class="stack-tags" aria-label="Technologies">
+              <li>Python</li>
+              <li>FastAPI</li>
+              <li>React</li>
+              <li>TypeScript</li>
+              <li>OpenAPI</li>
+            </ul>
+          </div>
         </div>
       </article>
 
@@ -229,6 +298,24 @@
               <li>Optimized GPU training workflows and tracked quality with BLEU, ChrF, TER and COMET, contributing to government-supported translation initiatives under MeitY.</li>
               <li>Built systems in both directions for Tamil and Kannada, and for Hindi and Kannada.</li>
             </ul>
+
+            <div class="flow" id="mtFlow">
+              <div class="flow-top">
+                <span class="flow-label">How a translation request moves end to end</span>
+                <span class="flow-hint">Select a stage</span>
+              </div>
+              <div class="flow-steps" role="group" aria-label="Machine translation pipeline stages">
+                <button class="flow-step" type="button" data-step="0" aria-pressed="true"><span class="flow-num">1</span>Corpus</button>
+                <button class="flow-step" type="button" data-step="1" aria-pressed="false"><span class="flow-num">2</span>Tokenize</button>
+                <button class="flow-step" type="button" data-step="2" aria-pressed="false"><span class="flow-num">3</span>Translate</button>
+                <button class="flow-step" type="button" data-step="3" aria-pressed="false"><span class="flow-num">4</span>Evaluate</button>
+                <button class="flow-step" type="button" data-step="4" aria-pressed="false"><span class="flow-num">5</span>Serve</button>
+              </div>
+              <div class="flow-panel" aria-live="polite">
+                <span class="flow-kind">Data</span>
+                <p class="flow-text">Parallel text across Kannada, Hindi and Tamil prepared from government-supported MeitY initiatives and curated dictionaries.</p>
+              </div>
+            </div>
 
             <div class="bench">
               <div class="bench-top">
@@ -334,74 +421,102 @@
   </div>
 </section>
 
-<section class="sec" id="skills">
+<section class="sec sec-ink" id="skills">
   <div class="wrap">
     <div class="sec-header">
-      <span class="eyebrow">Capabilities</span>
+      <span class="eyebrow eyebrow-ink">Capabilities</span>
       <h2 class="sec-title">Skills &amp; education</h2>
+      <p class="sec-lede">Pick a domain to see the exact stack and how I use it — or expand all six at once.</p>
     </div>
 
     <div class="skills-layout">
-      <div class="skill-grid">
-        <div class="skill-card">
-          <div class="skill-head">
-            <span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>
-            <h3>AI agents &amp; LLMs</h3>
-            <span class="skill-num" aria-hidden="true">01</span>
+      <div class="skill-explorer" id="skillExplorer">
+        <div class="skill-exp-top">
+          <span class="skill-exp-label">Technical domains</span>
+          <button class="skill-view-btn" id="skillViewToggle" type="button" aria-pressed="false">Show all 6</button>
+        </div>
+
+        <div class="skill-tabs" role="group" aria-label="Select a skill domain">
+          <button class="skill-tab" type="button" data-skill="0" aria-pressed="true"><span class="skill-tab-num">1</span>AI agents &amp; LLMs</button>
+          <button class="skill-tab" type="button" data-skill="1" aria-pressed="false"><span class="skill-tab-num">2</span>NLP &amp; ML models</button>
+          <button class="skill-tab" type="button" data-skill="2" aria-pressed="false"><span class="skill-tab-num">3</span>Deep learning</button>
+          <button class="skill-tab" type="button" data-skill="3" aria-pressed="false"><span class="skill-tab-num">4</span>Languages &amp; data</button>
+          <button class="skill-tab" type="button" data-skill="4" aria-pressed="false"><span class="skill-tab-num">5</span>Full-stack &amp; APIs</button>
+          <button class="skill-tab" type="button" data-skill="5" aria-pressed="false"><span class="skill-tab-num">6</span>Evaluation &amp; tooling</button>
+        </div>
+
+        <div class="skill-panel" id="skillPanel" aria-live="polite">
+          <div class="skill-panel-head">
+            <span class="skill-panel-kicker" id="skillKicker">Production AI</span>
+            <h3 class="skill-panel-title" id="skillTitle">AI agents &amp; LLMs</h3>
           </div>
-          <ul class="skill-pills">
+          <p class="skill-panel-desc" id="skillDesc">Agentic ERP workflows built with pydantic-ai, deterministic engines, retrieval grounding, adversarial prompt-injection tests and Azure AI Foundry fine-tuning.</p>
+          <ul class="skill-panel-pills" id="skillPills">
             <li>LLM agents</li><li>pydantic-ai</li><li>Claude</li><li>Azure AI Foundry</li><li>Model fine-tuning</li><li>Retrieval &amp; grounding</li><li>Adversarial testing</li>
           </ul>
         </div>
-        <div class="skill-card">
-          <div class="skill-head">
-            <span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span>
-            <h3>NLP &amp; ML models</h3>
-            <span class="skill-num" aria-hidden="true">02</span>
+
+        <div class="skill-grid skill-grid-all" id="skillGridAll" hidden>
+          <div class="skill-card">
+            <div class="skill-head">
+              <span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>
+              <h3>AI agents &amp; LLMs</h3>
+              <span class="skill-num" aria-hidden="true">01</span>
+            </div>
+            <ul class="skill-pills">
+              <li>LLM agents</li><li>pydantic-ai</li><li>Claude</li><li>Azure AI Foundry</li><li>Model fine-tuning</li><li>Retrieval &amp; grounding</li><li>Adversarial testing</li>
+            </ul>
           </div>
-          <ul class="skill-pills">
-            <li>mT5</li><li>IndicBERT</li><li>IndicTrans</li><li>XLM-RoBERTa</li><li>NLLB</li><li>Bhashaverse</li>
-          </ul>
-        </div>
-        <div class="skill-card">
-          <div class="skill-head">
-            <span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>
-            <h3>Deep learning</h3>
-            <span class="skill-num" aria-hidden="true">03</span>
+          <div class="skill-card">
+            <div class="skill-head">
+              <span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span>
+              <h3>NLP &amp; ML models</h3>
+              <span class="skill-num" aria-hidden="true">02</span>
+            </div>
+            <ul class="skill-pills">
+              <li>mT5</li><li>IndicBERT</li><li>IndicTrans</li><li>XLM-RoBERTa</li><li>NLLB</li><li>Bhashaverse</li>
+            </ul>
           </div>
-          <ul class="skill-pills">
-            <li>PyTorch</li><li>Fairseq</li><li>HuggingFace Transformers</li><li>GPU training</li>
-          </ul>
-        </div>
-        <div class="skill-card">
-          <div class="skill-head">
-            <span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
-            <h3>Languages &amp; data</h3>
-            <span class="skill-num" aria-hidden="true">04</span>
+          <div class="skill-card">
+            <div class="skill-head">
+              <span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>
+              <h3>Deep learning</h3>
+              <span class="skill-num" aria-hidden="true">03</span>
+            </div>
+            <ul class="skill-pills">
+              <li>PyTorch</li><li>Fairseq</li><li>HuggingFace Transformers</li><li>GPU training</li>
+            </ul>
           </div>
-          <ul class="skill-pills">
-            <li>Python</li><li>TypeScript</li><li>Pandas</li><li>HTML</li><li>PostgreSQL</li><li>Redis</li>
-          </ul>
-        </div>
-        <div class="skill-card">
-          <div class="skill-head">
-            <span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-            <h3>Full-stack &amp; APIs</h3>
-            <span class="skill-num" aria-hidden="true">05</span>
+          <div class="skill-card">
+            <div class="skill-head">
+              <span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
+              <h3>Languages &amp; data</h3>
+              <span class="skill-num" aria-hidden="true">04</span>
+            </div>
+            <ul class="skill-pills">
+              <li>Python</li><li>TypeScript</li><li>Pandas</li><li>HTML</li><li>PostgreSQL</li><li>Redis</li>
+            </ul>
           </div>
-          <ul class="skill-pills">
-            <li>FastAPI</li><li>Flask</li><li>React &amp; TSX</li><li>RESTful APIs</li><li>OAuth2 &amp; OIDC</li><li>GPU cloud</li><li>Ubuntu</li>
-          </ul>
-        </div>
-        <div class="skill-card">
-          <div class="skill-head">
-            <span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg></span>
-            <h3>Evaluation &amp; tooling</h3>
-            <span class="skill-num" aria-hidden="true">06</span>
+          <div class="skill-card">
+            <div class="skill-head">
+              <span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+              <h3>Full-stack &amp; APIs</h3>
+              <span class="skill-num" aria-hidden="true">05</span>
+            </div>
+            <ul class="skill-pills">
+              <li>FastAPI</li><li>Flask</li><li>React &amp; TSX</li><li>RESTful APIs</li><li>OAuth2 &amp; OIDC</li><li>GPU cloud</li><li>Ubuntu</li>
+            </ul>
           </div>
-          <ul class="skill-pills">
-            <li>BLEU</li><li>ChrF</li><li>TER</li><li>COMET</li><li>WandB</li><li>Matplotlib</li><li>LaTeX</li>
-          </ul>
+          <div class="skill-card">
+            <div class="skill-head">
+              <span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg></span>
+              <h3>Evaluation &amp; tooling</h3>
+              <span class="skill-num" aria-hidden="true">06</span>
+            </div>
+            <ul class="skill-pills">
+              <li>BLEU</li><li>ChrF</li><li>TER</li><li>COMET</li><li>WandB</li><li>Matplotlib</li><li>LaTeX</li>
+            </ul>
+          </div>
         </div>
       </div>
 
@@ -874,22 +989,41 @@
       </div>
 
       <div class="pubs">
-        <div class="pub-filters" id="pubFilters" role="group" aria-label="Filter publications by year">
-          <button class="filter" type="button" data-year="all" aria-pressed="true">All<span>11</span></button>
-          <button class="filter" type="button" data-year="2026" aria-pressed="false">2026<span>2</span></button>
-          <button class="filter" type="button" data-year="2025" aria-pressed="false">2025<span>9</span></button>
+        <div class="pub-bar">
+          <div class="pub-filters" id="pubFilters" role="group" aria-label="Filter publications by year">
+            <button class="filter" type="button" data-year="all" aria-pressed="true">All<span>11</span></button>
+            <button class="filter" type="button" data-year="2026" aria-pressed="false">2026<span>2</span></button>
+            <button class="filter" type="button" data-year="2025" aria-pressed="false">2025<span>9</span></button>
+          </div>
+          <p class="pub-hint">Click any paper to flip for a summary ↻</p>
         </div>
 
         <div class="pub-year-group" data-year="2026">
           <h3 class="pub-year">2026</h3>
           <ul class="pub-list">
-            <li class="pub">
-              <p class="pub-title">Kannada Spell Checker Using Natural Language Processing</p>
-              <p class="pub-venue">AI-HCSST 2026, ABV-IIITM Gwalior, March 2026</p>
+            <li class="pub" data-flip tabindex="0" role="button" aria-expanded="false">
+              <div class="pub-inner">
+                <div class="pub-front">
+                  <p class="pub-title">Kannada Spell Checker Using Natural Language Processing</p>
+                  <p class="pub-venue">AI-HCSST 2026, ABV-IIITM Gwalior, March 2026</p>
+                </div>
+                <div class="pub-back">
+                  <p class="pub-summary">Detects and corrects spelling errors in Kannada text using NLP techniques, supporting cleaner inputs for downstream Indian-language pipelines.</p>
+                  <span class="pub-back-hint">Click to flip back ↺</span>
+                </div>
+              </div>
             </li>
-            <li class="pub">
-              <p class="pub-title">Named Entity Recognition for Kannada Language using XLM-RoBERTa and IndicBERT</p>
-              <p class="pub-venue">AI-HCSST 2026, ABV-IIITM Gwalior, March 2026</p>
+            <li class="pub" data-flip tabindex="0" role="button" aria-expanded="false">
+              <div class="pub-inner">
+                <div class="pub-front">
+                  <p class="pub-title">Named Entity Recognition for Kannada Language using XLM-RoBERTa and IndicBERT</p>
+                  <p class="pub-venue">AI-HCSST 2026, ABV-IIITM Gwalior, March 2026</p>
+                </div>
+                <div class="pub-back">
+                  <p class="pub-summary">Compares fine-tuned XLM-RoBERTa and IndicBERT transformer models for identifying named entities such as people, places and organizations in Kannada text.</p>
+                  <span class="pub-back-hint">Click to flip back ↺</span>
+                </div>
+              </div>
             </li>
           </ul>
         </div>
@@ -897,41 +1031,113 @@
         <div class="pub-year-group" data-year="2025">
           <h3 class="pub-year">2025</h3>
           <ul class="pub-list">
-            <li class="pub">
-              <p class="pub-title"><a class="link" href="https://arxiv.org/abs/2509.19941" target="_blank" rel="noopener">CorIL: Towards Enriching Indian Language to Indian Language Parallel Corpora and Machine Translation Systems</a></p>
-              <p class="pub-venue"><a class="pub-tag" href="https://arxiv.org/abs/2509.19941" target="_blank" rel="noopener">arXiv ↗</a><span>Soham Bhattacharjee, Yathish Poojary et al. · 2509.19941</span></p>
+            <li class="pub" data-flip tabindex="0" role="button" aria-expanded="false">
+              <div class="pub-inner">
+                <div class="pub-front">
+                  <p class="pub-title">CorIL: Towards Enriching Indian Language to Indian Language Parallel Corpora and Machine Translation Systems</p>
+                  <p class="pub-venue"><a class="pub-tag" href="https://arxiv.org/abs/2509.19941" target="_blank" rel="noopener">arXiv ↗</a><span>Soham Bhattacharjee, Yathish Poojary et al. · 2509.19941</span></p>
+                </div>
+                <div class="pub-back">
+                  <p class="pub-summary">Introduces parallel corpora and neural machine translation work aimed at improving direct translation between Indian languages without relying solely on English pivots.</p>
+                  <span class="pub-back-hint">Click to flip back ↺</span>
+                </div>
+              </div>
             </li>
-            <li class="pub">
-              <p class="pub-title"><a class="link" href="https://ieeexplore.ieee.org/iel8/11018833/11018886/11019026.pdf" target="_blank" rel="noopener">Automated Categorization and Analysis of Kannada News Content using Transformers</a></p>
-              <p class="pub-venue"><a class="pub-tag" href="https://ieeexplore.ieee.org/iel8/11018833/11018886/11019026.pdf" target="_blank" rel="noopener">IEEE ↗</a><span>INCIP-2025, Manipal Institute of Technology</span></p>
+            <li class="pub" data-flip tabindex="0" role="button" aria-expanded="false">
+              <div class="pub-inner">
+                <div class="pub-front">
+                  <p class="pub-title">Automated Categorization and Analysis of Kannada News Content using Transformers</p>
+                  <p class="pub-venue"><a class="pub-tag" href="https://ieeexplore.ieee.org/iel8/11018833/11018886/11019026.pdf" target="_blank" rel="noopener">IEEE ↗</a><span>INCIP-2025, Manipal Institute of Technology</span></p>
+                </div>
+                <div class="pub-back">
+                  <p class="pub-summary">Applies transformer-based NLP models to automatically classify and analyze Kannada news articles across topics and content patterns.</p>
+                  <span class="pub-back-hint">Click to flip back ↺</span>
+                </div>
+              </div>
             </li>
-            <li class="pub">
-              <p class="pub-title">A Transformer-Based Approach for Effective Chunk Tagging in Kannada</p>
-              <p class="pub-venue">CSCT 2025, National Institute of Technology Sikkim, Dec 2025</p>
+            <li class="pub" data-flip tabindex="0" role="button" aria-expanded="false">
+              <div class="pub-inner">
+                <div class="pub-front">
+                  <p class="pub-title">A Transformer-Based Approach for Effective Chunk Tagging in Kannada</p>
+                  <p class="pub-venue">CSCT 2025, National Institute of Technology Sikkim, Dec 2025</p>
+                </div>
+                <div class="pub-back">
+                  <p class="pub-summary">Identifies syntactic phrase boundaries such as noun and verb phrases in Kannada using XLM-RoBERTa, lifting chunk tagging accuracy from 76% to 95.66%.</p>
+                  <span class="pub-back-hint">Click to flip back ↺</span>
+                </div>
+              </div>
             </li>
-            <li class="pub">
-              <p class="pub-title">A Transfer Learning Approach to Kannada Sentiment Analysis using IndicBERT and XLM-RoBERTa-Base</p>
-              <p class="pub-venue">ICONFEST 2025, JIS College of Engineering, Kalyani, Dec 2025</p>
+            <li class="pub" data-flip tabindex="0" role="button" aria-expanded="false">
+              <div class="pub-inner">
+                <div class="pub-front">
+                  <p class="pub-title">A Transfer Learning Approach to Kannada Sentiment Analysis using IndicBERT and XLM-RoBERTa-Base</p>
+                  <p class="pub-venue">ICONFEST 2025, JIS College of Engineering, Kalyani, Dec 2025</p>
+                </div>
+                <div class="pub-back">
+                  <p class="pub-summary">Benchmarks transfer learning with IndicBERT and XLM-RoBERTa-base for multi-class sentiment analysis in Kannada, reaching 71.9% accuracy with XLM-RoBERTa.</p>
+                  <span class="pub-back-hint">Click to flip back ↺</span>
+                </div>
+              </div>
             </li>
-            <li class="pub">
-              <p class="pub-title">Evaluating Translation Accuracy for Kannada–Tulu and Tulu–Kannada with Google Translate</p>
-              <p class="pub-venue">SSIC 2025, Manipal University Jaipur, Dec 2025</p>
+            <li class="pub" data-flip tabindex="0" role="button" aria-expanded="false">
+              <div class="pub-inner">
+                <div class="pub-front">
+                  <p class="pub-title">Evaluating Translation Accuracy for Kannada–Tulu and Tulu–Kannada with Google Translate</p>
+                  <p class="pub-venue">SSIC 2025, Manipal University Jaipur, Dec 2025</p>
+                </div>
+                <div class="pub-back">
+                  <p class="pub-summary">Evaluates machine translation quality in both directions between Kannada and the low-resource Tulu language using Google Translate.</p>
+                  <span class="pub-back-hint">Click to flip back ↺</span>
+                </div>
+              </div>
             </li>
-            <li class="pub">
-              <p class="pub-title">A Comprehensive Guide to Identification of Kannada Idioms</p>
-              <p class="pub-venue">SSIC 2025, Manipal University Jaipur, Dec 2025</p>
+            <li class="pub" data-flip tabindex="0" role="button" aria-expanded="false">
+              <div class="pub-inner">
+                <div class="pub-front">
+                  <p class="pub-title">A Comprehensive Guide to Identification of Kannada Idioms</p>
+                  <p class="pub-venue">SSIC 2025, Manipal University Jaipur, Dec 2025</p>
+                </div>
+                <div class="pub-back">
+                  <p class="pub-summary">Presents a structured study and methodology for recognizing idiomatic expressions in Kannada text, where literal word-level analysis falls short.</p>
+                  <span class="pub-back-hint">Click to flip back ↺</span>
+                </div>
+              </div>
             </li>
-            <li class="pub">
-              <p class="pub-title">Machine Translation in Kannada–English and English–Kannada: Performance and Quality Assessment</p>
-              <p class="pub-venue">ICSISCET 2025, Madhav Institute of Technology &amp; Science, Gwalior, Nov 2025</p>
+            <li class="pub" data-flip tabindex="0" role="button" aria-expanded="false">
+              <div class="pub-inner">
+                <div class="pub-front">
+                  <p class="pub-title">Machine Translation in Kannada–English and English–Kannada: Performance and Quality Assessment</p>
+                  <p class="pub-venue">ICSISCET 2025, Madhav Institute of Technology &amp; Science, Gwalior, Nov 2025</p>
+                </div>
+                <div class="pub-back">
+                  <p class="pub-summary">Assesses bidirectional Kannada–English machine translation performance and output quality across standard evaluation metrics.</p>
+                  <span class="pub-back-hint">Click to flip back ↺</span>
+                </div>
+              </div>
             </li>
-            <li class="pub">
-              <p class="pub-title">Translation Quality and Performance: Kannada–Tamil and Tamil–Kannada MT Models</p>
-              <p class="pub-venue">ICCIS 2025, BITS Pilani K.K. Birla Goa Campus, Sept 2025</p>
+            <li class="pub" data-flip tabindex="0" role="button" aria-expanded="false">
+              <div class="pub-inner">
+                <div class="pub-front">
+                  <p class="pub-title">Translation Quality and Performance: Kannada–Tamil and Tamil–Kannada MT Models</p>
+                  <p class="pub-venue">ICCIS 2025, BITS Pilani K.K. Birla Goa Campus, Sept 2025</p>
+                </div>
+                <div class="pub-back">
+                  <p class="pub-summary">Compares bidirectional Kannada–Tamil neural translation models evaluated with BLEU, ChrF and COMET (Kn→Ta COMET 0.8353, Ta→Kn BLEU 11.4).</p>
+                  <span class="pub-back-hint">Click to flip back ↺</span>
+                </div>
+              </div>
             </li>
-            <li class="pub">
-              <p class="pub-title">Evaluating Machine Translation Models: Kannada–Hindi and Hindi–Kannada Language Pair</p>
-              <p class="pub-venue">ICASET-2025, IFERP Academy, Chennai, March 2025</p>
+            <li class="pub" data-flip tabindex="0" role="button" aria-expanded="false">
+              <div class="pub-inner">
+                <div class="pub-front">
+                  <p class="pub-title">Evaluating Machine Translation Models: Kannada–Hindi and Hindi–Kannada Language Pair</p>
+                  <p class="pub-venue">ICASET-2025, IFERP Academy, Chennai, March 2025</p>
+                </div>
+                <div class="pub-back">
+                  <p class="pub-summary">Evaluates bidirectional Kannada–Hindi neural translation models across BLEU, ChrF and COMET (Kn→Hi BLEU 22.76, Hi→Kn COMET 0.8472).</p>
+                  <span class="pub-back-hint">Click to flip back ↺</span>
+                </div>
+              </div>
             </li>
           </ul>
         </div>
@@ -966,6 +1172,6 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="./app.js?v=8" defer></script>
+<script src="./app.js?v=23" defer></script>
 </body>
 </html>

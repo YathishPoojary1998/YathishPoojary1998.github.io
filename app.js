@@ -123,6 +123,7 @@
   window.addEventListener('scroll', updateScrollProgress, { passive: true });
   updateScrollProgress();
 
+  var navList = document.querySelector('.nav-links');
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
   var sections = navLinks
     .map(function (link) {
@@ -130,30 +131,86 @@
     })
     .filter(Boolean);
 
-  if ('IntersectionObserver' in window && sections.length) {
-    var activeId = null;
-    var spy = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            activeId = entry.target.id;
-          }
-        });
-        if (!activeId) return;
-        navLinks.forEach(function (link) {
-          if (link.getAttribute('href') === '#' + activeId) {
-            link.setAttribute('aria-current', 'true');
-          } else {
-            link.removeAttribute('aria-current');
-          }
-        });
-      },
-      { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 }
-    );
-    sections.forEach(function (sec) {
-      spy.observe(sec);
+  var lastActiveId = '';
+  var navRaf = null;
+
+  function setActiveNav(id) {
+    var nextId = id || '';
+    if (nextId === lastActiveId) return;
+    lastActiveId = nextId;
+    var activeLink = null;
+    navLinks.forEach(function (link) {
+      if (nextId && link.getAttribute('href') === '#' + nextId) {
+        link.setAttribute('aria-current', 'true');
+        activeLink = link;
+      } else {
+        link.removeAttribute('aria-current');
+      }
     });
+    if (navList && navList.scrollWidth > navList.clientWidth) {
+      var targetLeft = 0;
+      if (activeLink) {
+        var listRect = navList.getBoundingClientRect();
+        var linkRect = activeLink.getBoundingClientRect();
+        targetLeft = navList.scrollLeft + (linkRect.left - listRect.left) - (listRect.width - linkRect.width) / 2;
+        var maxScroll = navList.scrollWidth - navList.clientWidth;
+        targetLeft = Math.max(0, Math.min(maxScroll, targetLeft));
+      }
+      if (navList.scrollTo) {
+        navList.scrollTo({
+          left: targetLeft,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth'
+        });
+      } else {
+        navList.scrollLeft = targetLeft;
+      }
+    }
   }
+
+  function updateActiveNavFromScroll() {
+    navRaf = null;
+    if (!sections.length) return;
+    var atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24;
+    if (atBottom) {
+      setActiveNav(sections[sections.length - 1].id);
+      return;
+    }
+    var triggerY = 140;
+    var currentId = '';
+    sections.forEach(function (sec) {
+      var top = sec.getBoundingClientRect().top;
+      if (top <= triggerY) {
+        currentId = sec.id;
+      }
+    });
+    setActiveNav(currentId);
+  }
+
+  function scheduleNavUpdate() {
+    if (navRaf !== null) return;
+    navRaf = window.requestAnimationFrame(updateActiveNavFromScroll);
+  }
+
+  window.addEventListener('scroll', scheduleNavUpdate, { passive: true });
+  window.addEventListener('resize', scheduleNavUpdate, { passive: true });
+  window.addEventListener('hashchange', function () {
+    window.setTimeout(updateActiveNavFromScroll, 60);
+  });
+  updateActiveNavFromScroll();
+
+  /* Clicking a nav link updates immediately; scroll listener keeps it synced as user moves */
+  navLinks.forEach(function (link) {
+    link.addEventListener('click', function () {
+      var id = link.getAttribute('href').slice(1);
+      setActiveNav(id);
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('a[href="#top"]'), function (el) {
+    el.addEventListener('click', function () {
+      setActiveNav('');
+    });
+  });
 
   /* ---------- animate gain bars on scroll ---------- */
   var gainCards = Array.prototype.slice.call(document.querySelectorAll('.gain-card'));
@@ -175,6 +232,161 @@
   } else {
     gainCards.forEach(function (card) {
       card.classList.add('is-visible');
+    });
+  }
+
+  /* ---------- reusable pipeline explorer ---------- */
+  function initFlow(containerId, stages) {
+    var box = document.getElementById(containerId);
+    if (!box) return;
+    var steps = Array.prototype.slice.call(box.querySelectorAll('.flow-step'));
+    var kindEl = box.querySelector('.flow-kind');
+    var textEl = box.querySelector('.flow-text');
+    if (!steps.length || !kindEl || !textEl) return;
+    steps.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var stage = stages[Number(btn.getAttribute('data-step'))];
+        if (!stage) return;
+        steps.forEach(function (other) {
+          other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+        });
+        kindEl.textContent = stage.kind;
+        textEl.textContent = stage.text;
+      });
+    });
+  }
+
+  initFlow('flow', [
+    {
+      kind: 'Data',
+      text: 'Budget and actual figures are fetched from the ERP through its MCP endpoint, so every answer starts from system-of-record data.'
+    },
+    {
+      kind: 'Deterministic',
+      text: 'A plain Python engine calculates the variances. No model is involved, so the same inputs always give the same numbers.'
+    },
+    {
+      kind: 'Decision',
+      text: 'A router looks at the result and decides whether a fixed template can explain it or whether it needs a model.'
+    },
+    {
+      kind: 'Template or LLM',
+      text: 'Simple cases get template text. The rest get a single LLM call that explains the numbers the engine already computed.'
+    },
+    {
+      kind: 'Storage',
+      text: 'The figures and the explanation are saved together, so a result can be traced back and checked against golden benchmarks.'
+    }
+  ]);
+
+  initFlow('mtFlow', [
+    {
+      kind: 'Data',
+      text: 'Parallel text across Kannada, Hindi and Tamil prepared from government-supported MeitY initiatives and curated dictionaries.'
+    },
+    {
+      kind: 'Preprocess',
+      text: 'Subword BPE tokenization and legacy Shreelipi-to-Unicode normalization clean every sentence before model input.'
+    },
+    {
+      kind: 'Model',
+      text: 'Fine-tuned transformer models (IndicTrans, Bhashaverse, NLLB) run bidirectional inference across all four language pairs.'
+    },
+    {
+      kind: 'Quality',
+      text: 'Outputs are tracked across BLEU, ChrF, TER and COMET to catch regressions across GPU training runs.'
+    },
+    {
+      kind: 'API',
+      text: 'Production text pipelines are exposed through RESTful Flask APIs consumed by MIT CSE language tools.'
+    }
+  ]);
+
+  /* ---------- interactive skills explorer ---------- */
+  var skillDomains = [
+    {
+      kicker: 'Production AI',
+      title: 'AI agents & LLMs',
+      desc: 'Agentic ERP workflows built with pydantic-ai, deterministic engines, retrieval grounding, adversarial prompt-injection tests and Azure AI Foundry fine-tuning.',
+      pills: ['LLM agents', 'pydantic-ai', 'Claude', 'Azure AI Foundry', 'Model fine-tuning', 'Retrieval & grounding', 'Adversarial testing']
+    },
+    {
+      kicker: 'Indian Languages',
+      title: 'NLP & ML models',
+      desc: 'Bidirectional translation and token-classification models tailored for Kannada, Hindi and Tamil across MeitY-backed research and 11 publications.',
+      pills: ['mT5', 'IndicBERT', 'IndicTrans', 'XLM-RoBERTa', 'NLLB', 'Bhashaverse']
+    },
+    {
+      kicker: 'Training Stack',
+      title: 'Deep learning',
+      desc: 'End-to-end fine-tuning, sequence-to-sequence pipelines and GPU optimization for low- and mid-resource Indian language tasks.',
+      pills: ['PyTorch', 'Fairseq', 'HuggingFace Transformers', 'GPU training']
+    },
+    {
+      kicker: 'Core Engineering',
+      title: 'Languages & data',
+      desc: 'Typed backend services, NLP preprocessing scripts, relational data stores and caching layers across both enterprise ERP systems and research datasets.',
+      pills: ['Python', 'TypeScript', 'Pandas', 'HTML', 'PostgreSQL', 'Redis']
+    },
+    {
+      kicker: 'Delivery',
+      title: 'Full-stack & APIs',
+      desc: 'Serving ML models and LLM agent harnesses behind authenticated REST APIs, FastAPI/Flask services and React frontends on Ubuntu GPU cloud.',
+      pills: ['FastAPI', 'Flask', 'React & TSX', 'RESTful APIs', 'OAuth2 & OIDC', 'GPU cloud', 'Ubuntu']
+    },
+    {
+      kicker: 'Quality',
+      title: 'Evaluation & tooling',
+      desc: 'Automated metric suites, experiment tracking, visualizations and reproducible LaTeX papers across translation and tagging benchmarks.',
+      pills: ['BLEU', 'ChrF', 'TER', 'COMET', 'WandB', 'Matplotlib', 'LaTeX']
+    }
+  ];
+
+  var skillTabs = Array.prototype.slice.call(document.querySelectorAll('.skill-tab'));
+  var skillPanel = document.getElementById('skillPanel');
+  var skillGridAll = document.getElementById('skillGridAll');
+  var skillViewToggle = document.getElementById('skillViewToggle');
+  var skillKicker = document.getElementById('skillKicker');
+  var skillTitle = document.getElementById('skillTitle');
+  var skillDesc = document.getElementById('skillDesc');
+  var skillPills = document.getElementById('skillPills');
+
+  var lastSkillIdx = 0;
+
+  function showSkillView(showAll) {
+    if (!skillPanel || !skillGridAll || !skillViewToggle) return;
+    skillPanel.hidden = showAll;
+    skillGridAll.hidden = !showAll;
+    skillViewToggle.setAttribute('aria-pressed', showAll ? 'true' : 'false');
+    skillViewToggle.textContent = showAll ? 'Focused view' : 'Show all 6';
+    skillTabs.forEach(function (tab, i) {
+      tab.setAttribute('aria-pressed', !showAll && i === lastSkillIdx ? 'true' : 'false');
+    });
+  }
+
+  if (skillTabs.length && skillKicker && skillTitle && skillDesc && skillPills) {
+    skillTabs.forEach(function (tab, idx) {
+      tab.addEventListener('click', function () {
+        var d = skillDomains[Number(tab.getAttribute('data-skill'))];
+        if (!d) return;
+        lastSkillIdx = idx;
+        showSkillView(false);
+        skillKicker.textContent = d.kicker;
+        skillTitle.textContent = d.title;
+        skillDesc.textContent = d.desc;
+        skillPills.innerHTML = '';
+        d.pills.forEach(function (pill) {
+          var li = document.createElement('li');
+          li.textContent = pill;
+          skillPills.appendChild(li);
+        });
+      });
+    });
+  }
+
+  if (skillViewToggle) {
+    skillViewToggle.addEventListener('click', function () {
+      showSkillView(skillViewToggle.getAttribute('aria-pressed') !== 'true');
     });
   }
 
@@ -503,7 +715,7 @@
 
   applyProjectFilters();
 
-  /* ---------- publication year filter ---------- */
+  /* ---------- publication year filter & 3D flip cards ---------- */
   var pubFilterBar = document.getElementById('pubFilters');
   var pubYearGroups = Array.prototype.slice.call(document.querySelectorAll('.pub-year-group'));
   if (pubFilterBar) {
@@ -519,6 +731,23 @@
       });
     });
   }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.pub[data-flip]'), function (card) {
+    function toggleFlip() {
+      var flipped = card.classList.toggle('is-flipped');
+      card.setAttribute('aria-expanded', flipped ? 'true' : 'false');
+    }
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      toggleFlip();
+    });
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleFlip();
+      }
+    });
+  });
 
   /* ---------- copy buttons ---------- */
   Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
