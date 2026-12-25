@@ -2779,12 +2779,53 @@ input {
 
   .hero-top {
     grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
     gap: 20px;
   }
 
+  .hero-top > div:first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
   .portrait-frame {
-    width: 156px;
+    width: 152px;
     order: -1;
+    margin: 0 auto;
+  }
+
+  .portrait-frame::before {
+    inset: 8px -8px -8px 8px;
+  }
+
+  .portrait-frame::after {
+    inset: -14px;
+  }
+
+  .hero-name {
+    font-size: clamp(34px, 9.6vw, 44px);
+    line-height: 1;
+  }
+
+  .hero-kn {
+    font-size: clamp(24px, 6.8vw, 30px);
+  }
+
+  .hero-grid {
+    text-align: center;
+    margin-top: 26px;
+  }
+
+  .hero-intro,
+  .hero-role {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .actions {
+    justify-content: center;
   }
 
   .hero-stats {

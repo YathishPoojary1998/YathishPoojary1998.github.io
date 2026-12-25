@@ -112,17 +112,8 @@
   })();
 
   /* ---------- scroll progress & active nav spy ---------- */
+  var headerEl = document.querySelector('.nav');
   var progressBar = document.getElementById('scrollProgress');
-  function updateScrollProgress() {
-    if (!progressBar) return;
-    var scrollTop = window.scrollY || document.documentElement.scrollTop;
-    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-    progressBar.style.width = pct.toFixed(1) + '%';
-  }
-  window.addEventListener('scroll', updateScrollProgress, { passive: true });
-  updateScrollProgress();
-
   var navList = document.querySelector('.nav-links');
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
   var sections = navLinks
@@ -133,6 +124,64 @@
 
   var lastActiveId = '';
   var navRaf = null;
+
+  function getTriggerY() {
+    return Math.min(280, Math.round(window.innerHeight * 0.34));
+  }
+
+  function updateScrollProgress() {
+    if (!progressBar || !headerEl) return;
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+    /* Fallback to simple scroll percentage if nav links aren't available */
+    if (!sections.length || !navLinks.length) {
+      var fallbackPct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+      progressBar.style.width = fallbackPct.toFixed(2) + '%';
+      return;
+    }
+
+    var navRect = headerEl.getBoundingClientRect();
+    var barWidth = navRect.width || window.innerWidth;
+    var triggerY = getTriggerY();
+
+    /* Map each section's exact activation scrollY to its nav link's exact X position */
+    var stops = [{ y: 0, x: 0 }];
+    sections.forEach(function (sec, i) {
+      var link = navLinks[i];
+      if (!link) return;
+      var secY = Math.max(0, sec.getBoundingClientRect().top + scrollTop - triggerY);
+      var linkX = link.getBoundingClientRect().left - navRect.left;
+      linkX = Math.max(0, Math.min(barWidth, linkX));
+      /* Keep stops monotonically increasing even when last section is short */
+      var prev = stops[stops.length - 1];
+      if (secY <= maxScroll && secY > prev.y && linkX >= prev.x) {
+        stops.push({ y: secY, x: linkX });
+      }
+    });
+    stops.push({ y: maxScroll, x: barWidth });
+
+    var barX = 0;
+    if (scrollTop >= maxScroll) {
+      barX = barWidth;
+    } else if (scrollTop <= 0) {
+      barX = 0;
+    } else {
+      for (var s = 0; s < stops.length - 1; s++) {
+        var a = stops[s];
+        var b = stops[s + 1];
+        if (scrollTop >= a.y && scrollTop <= b.y) {
+          var span = b.y - a.y;
+          var t = span > 0 ? (scrollTop - a.y) / span : 1;
+          barX = a.x + (b.x - a.x) * t;
+          break;
+        }
+      }
+    }
+
+    var pct = Math.min(100, Math.max(0, (barX / barWidth) * 100));
+    progressBar.style.width = pct.toFixed(2) + '%';
+  }
 
   function setActiveNav(id) {
     var nextId = id || '';
@@ -170,12 +219,13 @@
   function updateActiveNavFromScroll() {
     navRaf = null;
     if (!sections.length) return;
+    updateScrollProgress();
     var atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24;
     if (atBottom) {
       setActiveNav(sections[sections.length - 1].id);
       return;
     }
-    var triggerY = 140;
+    var triggerY = getTriggerY();
     var currentId = '';
     sections.forEach(function (sec) {
       var top = sec.getBoundingClientRect().top;
