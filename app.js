@@ -78,14 +78,16 @@
   applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
 
   if (themeBtn) {
-    themeBtn.addEventListener('click', function () {
+    themeBtn.addEventListener('click', function (e) {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       applyTheme(next);
       try {
         localStorage.setItem('yp-theme', next);
-      } catch (e) {
+      } catch (err) {
         /* ignore storage failures */
       }
+      /* Release sticky focus on mouse/touch taps; keep focus ring for keyboard users */
+      if (e.detail > 0) themeBtn.blur();
     });
   }
 

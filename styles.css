@@ -274,13 +274,16 @@ input {
   background: transparent;
   color: rgba(255, 255, 255, 0.88);
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.theme-btn:hover {
-  border-color: var(--marigold);
-  background: rgba(245, 168, 0, 0.14);
-  color: var(--marigold);
+@media (hover: hover) and (pointer: fine) {
+  .theme-btn:hover {
+    border-color: var(--marigold);
+    background: rgba(245, 168, 0, 0.14);
+    color: var(--marigold);
+  }
 }
 
 .theme-btn svg {
@@ -879,7 +882,7 @@ input {
   content: '';
   position: absolute;
   left: 0;
-  top: 7px;
+  top: 4px;
   width: 11px;
   height: 11px;
   border-radius: 50%;
@@ -887,6 +890,7 @@ input {
 }
 
 .job-card.is-current .job-meta::before {
+  top: 10px;
   background: var(--marigold);
   box-shadow: 0 0 0 5px rgba(245, 168, 0, 0.22);
 }
